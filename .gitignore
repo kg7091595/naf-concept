@@ -49,3 +49,6 @@ next-env.d.ts
 
 # local tool output
 /.lighthouse/
+
+# blender renders (posters are converted into public/)
+/blender/renders/

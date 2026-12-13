@@ -19,12 +19,15 @@
     "three": "^0.187.0"
   },
   "devDependencies": {
+    "@expo-google-fonts/eczar": "^0.4.1",
+    "@expo-google-fonts/mukta": "^0.4.1",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/three": "^0.187.0",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
+    "opentype.js": "^2.0.2",
     "typescript": "^5"
   }
 }
