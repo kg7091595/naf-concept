@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Placeholder } from "@/components/Placeholder";
 import { hasLocale } from "@/content/i18n";
+import { share } from "@/lib/share";
 import { products } from "@/content/products";
 
 const copy = {
@@ -27,7 +28,13 @@ const copy = {
 export async function generateMetadata({ params }: PageProps<"/[lang]/kitchen">): Promise<Metadata> {
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
-  return { title: copy[lang].title, description: copy[lang].description, alternates: { canonical: `/${lang}/kitchen`, languages: { en: "/en/kitchen", hi: "/hi/kitchen" } } };
+  const { title, description } = copy[lang];
+  return {
+    title,
+    description,
+    alternates: { canonical: `/${lang}/kitchen`, languages: { en: "/en/kitchen", hi: "/hi/kitchen" } },
+    ...share(lang, "kitchen", title, description, `/${lang}/kitchen`),
+  };
 }
 
 export default async function KitchenPage({ params }: PageProps<"/[lang]/kitchen">) {

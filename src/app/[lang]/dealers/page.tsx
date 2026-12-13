@@ -5,6 +5,7 @@ import { DemoForm, type Field } from "@/components/DemoForm";
 import { Placeholder } from "@/components/Placeholder";
 import { ui } from "@/content/dict";
 import { hasLocale, type Locale } from "@/content/i18n";
+import { share } from "@/lib/share";
 import { products } from "@/content/products";
 
 const copy = {
@@ -83,6 +84,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/dealers">)
     title: copy[lang].title,
     description: copy[lang].description,
     alternates: { canonical: `/${lang}/dealers`, languages: { en: "/en/dealers", hi: "/hi/dealers" } },
+    ...share(lang, "dealers", copy[lang].title, copy[lang].description, `/${lang}/dealers`),
   };
 }
 

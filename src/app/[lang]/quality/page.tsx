@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Placeholder } from "@/components/Placeholder";
+import { share } from "@/lib/share";
 import { hasLocale } from "@/content/i18n";
 
 const copy = {
@@ -43,7 +44,13 @@ const copy = {
 export async function generateMetadata({ params }: PageProps<"/[lang]/quality">): Promise<Metadata> {
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
-  return { title: copy[lang].title, description: copy[lang].description, alternates: { canonical: `/${lang}/quality`, languages: { en: "/en/quality", hi: "/hi/quality" } } };
+  const { title, description } = copy[lang];
+  return {
+    title,
+    description,
+    alternates: { canonical: `/${lang}/quality`, languages: { en: "/en/quality", hi: "/hi/quality" } },
+    ...share(lang, "quality", title, description, `/${lang}/quality`),
+  };
 }
 
 export default async function QualityPage({ params }: PageProps<"/[lang]/quality">) {

@@ -10,6 +10,7 @@ import { company } from "@/content/company";
 import { ui } from "@/content/dict";
 import { hasLocale, SITE_URL, type Locale } from "@/content/i18n";
 import { cottonseedLabel, getProduct, products, type Product } from "@/content/products";
+import { share } from "@/lib/share";
 import cottonseedStory from "@/content/stories/cottonseed.json";
 
 /** Every product page is prerendered whole; a click waits for that page rather than showing a skeleton. */
@@ -56,10 +57,13 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/products/[
   const { lang, slug } = await params;
   const p = getProduct(slug);
   if (!p || !hasLocale(lang)) return {};
+  const title = p.name[lang];
+  const description = `${p.use[lang]} ${p.summary[lang]}`;
   return {
-    title: p.name[lang],
-    description: `${p.use[lang]} ${p.summary[lang]}`,
+    title,
+    description,
     alternates: { canonical: `/${lang}/products/${slug}`, languages: { en: `/en/products/${slug}`, hi: `/hi/products/${slug}` } },
+    ...share(lang, `product-${slug}`, title, description, `/${lang}/products/${slug}`),
   };
 }
 

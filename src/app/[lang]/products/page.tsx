@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProductList } from "@/components/ProductList";
+import { share } from "@/lib/share";
 import { hasLocale } from "@/content/i18n";
 
 const copy = {
@@ -23,6 +24,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/products">
     title: copy[lang].title,
     description: copy[lang].description,
     alternates: { canonical: `/${lang}/products`, languages: { en: "/en/products", hi: "/hi/products" } },
+    ...share(lang, "products", copy[lang].title, copy[lang].description, `/${lang}/products`),
   };
 }
 

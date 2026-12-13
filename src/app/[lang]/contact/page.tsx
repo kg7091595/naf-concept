@@ -5,6 +5,7 @@ import { DemoForm } from "@/components/DemoForm";
 import { Placeholder } from "@/components/Placeholder";
 import { company } from "@/content/company";
 import { ui } from "@/content/dict";
+import { share } from "@/lib/share";
 import { hasLocale } from "@/content/i18n";
 
 const copy = {
@@ -43,7 +44,13 @@ const copy = {
 export async function generateMetadata({ params }: PageProps<"/[lang]/contact">): Promise<Metadata> {
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
-  return { title: copy[lang].title, description: copy[lang].description, alternates: { canonical: `/${lang}/contact`, languages: { en: "/en/contact", hi: "/hi/contact" } } };
+  const { title, description } = copy[lang];
+  return {
+    title,
+    description,
+    alternates: { canonical: `/${lang}/contact`, languages: { en: "/en/contact", hi: "/hi/contact" } },
+    ...share(lang, "contact", title, description, `/${lang}/contact`),
+  };
 }
 
 export default async function ContactPage({ params }: PageProps<"/[lang]/contact">) {

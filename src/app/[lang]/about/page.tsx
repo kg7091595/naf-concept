@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Placeholder } from "@/components/Placeholder";
 import { company } from "@/content/company";
+import { share } from "@/lib/share";
 import { hasLocale } from "@/content/i18n";
 
 const copy = {
@@ -47,7 +48,13 @@ const copy = {
 export async function generateMetadata({ params }: PageProps<"/[lang]/about">): Promise<Metadata> {
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
-  return { title: copy[lang].title, description: copy[lang].description, alternates: { canonical: `/${lang}/about`, languages: { en: "/en/about", hi: "/hi/about" } } };
+  const { title, description } = copy[lang];
+  return {
+    title,
+    description,
+    alternates: { canonical: `/${lang}/about`, languages: { en: "/en/about", hi: "/hi/about" } },
+    ...share(lang, "about", title, description, `/${lang}/about`),
+  };
 }
 
 export default async function AboutPage({ params }: PageProps<"/[lang]/about">) {

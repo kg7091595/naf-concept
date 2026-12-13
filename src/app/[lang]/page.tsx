@@ -7,6 +7,7 @@ import { ProductList } from "@/components/ProductList";
 import { RateTicker } from "@/components/rates/RateTicker";
 import { ui } from "@/content/dict";
 import { hasLocale, type Locale } from "@/content/i18n";
+import { share } from "@/lib/share";
 import { SAMPLE_NOTE } from "@/content/rates";
 
 const copy = {
@@ -42,7 +43,16 @@ const copy = {
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
-  return { alternates: { canonical: `/${lang}`, languages: { en: "/en", hi: "/hi" } } };
+  if (!hasLocale(lang)) return {};
+  const title = lang === "hi" ? "नेशनल एग्रो फ़ूड्स, भिवानी: खाद्य तेल और वनस्पति" : "National Agro Foods, Bhiwani: edible oils and vanaspati";
+  const description =
+    lang === "hi"
+      ? "भिवानी, हरियाणा में बने और पैक किए गए खाद्य तेल और वनस्पति। डीलरों के लिए आज के भाव। (कॉन्सेप्ट प्रस्ताव)"
+      : "Edible oils and vanaspati made and packed in Bhiwani, Haryana. Today's rates for dealers. (Concept proposal)";
+  return {
+    alternates: { canonical: `/${lang}`, languages: { en: "/en", hi: "/hi" } },
+    ...share(lang, "home", title, description, `/${lang}`),
+  };
 }
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
