@@ -15,9 +15,12 @@ for (const f of readdirSync(src)) {
   const m = f.match(/^beat-(\d)-([a-z]+)-(portrait|landscape)\.png$/);
   if (!m) continue;
   const name = `beat-${m[1]}-${m[3]}.webp`;
-  const width = m[3] === "portrait" ? 900 : 1600;
+  const width = m[3] === "portrait" ? 720 : 1600;
   await sharp(join(src, f)).resize({ width }).webp({ quality: 74 }).toFile(join(out, name));
   console.log("poster", name);
 }
-await sharp(join(src, "hero-jerrycan.png")).resize({ width: 720 }).webp({ quality: 80, alphaQuality: 90 }).toFile(join(img, "hero-jerrycan.webp"));
-console.log("hero done");
+// trim the empty transparent margin so the pack fills the hero column
+const trimmed = await sharp(join(src, "hero-jerrycan.png")).trim({ threshold: 1 }).extend({ top: 24, bottom: 24, left: 24, right: 24, background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer();
+const hero = await sharp(trimmed).resize({ width: 720 }).webp({ quality: 80, alphaQuality: 90 }).toFile(join(img, "hero-jerrycan.webp"));
+console.log("hero size", hero.width, hero.height);
+

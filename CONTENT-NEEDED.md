@@ -54,6 +54,7 @@ Every item here appears on the concept site as a clearly marked placeholder unti
 | CN-41 | Print-ready label artwork for each SKU | none; the build uses marked concept labels |
 | CN-42 | Pack photos they own | some on the old sites; the Viva Lite hero is a watermarked stock composite |
 | CN-43 | Brand colours or a brand guide, if one exists | inferred from images only |
+| CN-44 | Real sizes of each pack (tin, jerry can, pouch), and what the caps and seals look like, so the 3D models match | models use the IS 10325:2000 square-tin size and typical 5 L jerry-can and 1 L pouch sizes from supplier listings; see `blender/README.md` |
 
 ## Text and approvals
 
@@ -64,6 +65,7 @@ Every item here appears on the concept site as a clearly marked placeholder unti
 | CN-52 | A Hindi reviewer for Hindi copy, if Hindi is included | none |
 | CN-53 | Approval of any claim wording (Schedule IIA, FSSAI) before it is published | none; the concept has no health claims |
 | CN-54 | Rights to any photo the client supplies | n/a |
+| CN-55 | Cooking uses they want to stand behind for each oil (the stories end on one) | cottonseed shows frying puris; no smoke point is stated until a lab value exists (CN-28) |
 
 ## For the pitch (from you, not the client)
 

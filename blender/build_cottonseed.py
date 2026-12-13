@@ -591,12 +591,12 @@ HIDE = {"p": [0, -0.6, 0], "ry": 0, "s": 0}
 BEATS = [
     {   # 0: start, the tin turned to its Hindi side panel
         "id": "start",
-        "camera": {"p": [0.10, 0.30, 1.25], "t": [0, 0.17, 0], "fov": 30, "fit": 0.62},
+        "camera": {"p": [0.10, 0.30, 1.25], "t": [0, 0.17, 0], "fov": 30, "fit": 0.8},
         "objects": {"Tin15kg": {"p": [0, 0, 0], "ry": -1.95, "s": 1}},
     },
     {   # 1: the label front
         "id": "label",
-        "camera": {"p": [0.08, 0.26, 1.02], "t": [0, 0.165, 0], "fov": 30, "fit": 0.62},
+        "camera": {"p": [0.08, 0.26, 1.02], "t": [0, 0.165, 0], "fov": 30, "fit": 0.78},
         "objects": {"Tin15kg": {"p": [0, 0, 0], "ry": 0.38, "s": 1}},
     },
     {   # 2: close on the cap, seam and tinplate
@@ -611,7 +611,7 @@ BEATS = [
     },
     {   # 4: the four packs in a row, smallest to largest
         "id": "packs",
-        "camera": {"p": [0.02, 0.24, 1.55], "t": [0.02, 0.15, 0], "fov": 30, "fit": 1.3},
+        "camera": {"p": [-0.03, 0.24, 1.55], "t": [-0.03, 0.15, 0], "fov": 30, "fit": 1.4},
         "objects": {
             "Pouch1L": {"p": [-0.33, 0, 0.26], "ry": 0.30, "s": 1},
             "Jerry5L": {"p": [-0.12, 0, 0.10], "ry": 0.20, "s": 1},
@@ -621,7 +621,7 @@ BEATS = [
     },
     {   # 5: the kadhai, with the tin behind it
         "id": "kitchen",
-        "camera": {"p": [0.0, 0.60, 0.82], "t": [0.03, 0.10, -0.06], "fov": 32, "fit": 0.9},
+        "camera": {"p": [0.0, 0.60, 0.82], "t": [0.03, 0.12, -0.08], "fov": 32, "fit": 1.05},
         "objects": {"Kadhai": {"p": [0, 0, 0.08], "ry": 0.3, "s": 1}, "Tin15kg": {"p": [0.13, 0, -0.34], "ry": -0.25, "s": 1}},
     },
 ]
@@ -708,8 +708,25 @@ def camera_for(sc, cam_state, aspect):
     t = Vector(cam_state["t"])
     p = Vector(cam_state["p"])
     fit = cam_state.get("fit", 1.0)
-    k = max(1.0, fit / aspect)          # pull back on narrow frames so the subject still fits
+    # Same framing rule as src/components/story/framing.ts:
+    # pull back on narrow frames so the subject fits, and aim lower so it sits in the
+    # upper part of a tall phone frame, above the text cards.
+    # and keep the subject in the left 60% of wide frames, clear of the text card.
+    desk = min(1.0, max(0.0, (aspect - 1.1) / 0.3))
+    eff = aspect * (1 - 0.45 * desk)
+    k = max(1.0, fit / eff)
     p = t + (p - t) * k
+    dist = (t - p).length
+    lift = min(1.0, max(0.0, (0.8 - aspect) / 0.3)) * 0.09 * dist
+    t = t - Vector((0, lift, 0))
+    if desk > 0:
+        width = 2 * dist * math.tan(fov / 2) * aspect
+        shift = 0.21 * desk * width
+        dx, dz = t.x - p.x, t.z - p.z
+        h = math.hypot(dx, dz) or 1.0
+        r = Vector((-dz / h, 0, dx / h)) * shift
+        p = p + r
+        t = t + r
     loc = g2b(p)
     tgt = g2b(t)
     cam.location = loc
@@ -838,7 +855,7 @@ def main():
             if i == 0:
                 continue
             place(objs, bolls, seeds, beat)
-            for tag, (w, h) in (("portrait", (1080, 1350)), ("landscape", (1600, 1000))):
+            for tag, (w, h) in (("portrait", (720, 1560)), ("landscape", (1600, 1000))):
                 camera_for(sc, beat["camera"], w / h)
                 render(sc, os.path.join(RENDERS, "beat-%d-%s-%s.png" % (i, beat["id"], tag)), w, h)
         for o in sc.objects:
