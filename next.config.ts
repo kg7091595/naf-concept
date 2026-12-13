@@ -31,6 +31,7 @@ const OLD_URLS: Array<[string, string]> = [
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
+  experimental: { globalNotFound: true },
   partialPrefetching: true,
 
   async redirects() {
