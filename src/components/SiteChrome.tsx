@@ -22,7 +22,7 @@ export function SiteHeader({ lang }: { lang: Locale }) {
     <header className="site-header">
       <Link href={`/${lang}`} className="brand" aria-label={ui.home[lang]}>
         {/* The client's own logo file, as archived (265 x 54 px). Vector files requested (CN-40). */}
-        <Image src="/brand/naf-logo-old.png" alt="" width={265} height={54} priority />
+        <Image src="/brand/naf-logo-old.png" alt="" width={265} height={54} />
       </Link>
       <nav className="nav-desktop" aria-label={ui.menu[lang]}>
         <NavLinks items={items} />

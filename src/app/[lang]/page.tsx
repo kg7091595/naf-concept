@@ -73,7 +73,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           </p>
         </div>
         <figure className="hero-still" style={{ marginBlockEnd: 0 }}>
-          <Image src="/images/hero-jerrycan.webp" alt={t.still_alt} width={720} height={543} priority unoptimized />
+          <Image src="/images/hero-jerrycan.webp" alt={t.still_alt} width={720} height={543} preload fetchPriority="high" loading="eager" unoptimized />
           <figcaption>{t.still}</figcaption>
         </figure>
         <div className="stalks" aria-hidden="true" />
