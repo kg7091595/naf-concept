@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Direction B: Mustard field (NAF concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Eczar:wght@500;600;700;800&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --field: #ECC22B;
+    --stalk: #1F3320;
+    --leaf: #55752F;
+    --oil: #B8731A;
+    --boll: #7A5634;
+    --white: #FFFFFF;
+    --mist: #F1F3EC;
+    --display: "Eczar", "Noto Serif Devanagari", Georgia, serif;
+    --text: "Mukta", "Noto Sans Devanagari", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--white); color: var(--stalk); font-family: var(--text); font-size: 1.0625rem; line-height: 1.55; }
+  :focus-visible { outline: 3px solid var(--stalk); outline-offset: 3px; border-radius: 2px; }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+
+  .concept { background: var(--stalk); color: #E6EDE2; font-size: .8125rem; line-height: 1.35; padding: .5rem 1rem; }
+
+  header.site { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .75rem 1rem; background: var(--field); }
+  header.site img { height: 30px; width: auto; mix-blend-mode: multiply; }
+  .lang { display: inline-flex; border: 1.5px solid var(--stalk); border-radius: 999px; overflow: hidden; }
+  .lang button { font: inherit; font-size: .9rem; font-weight: 600; border: 0; background: transparent; color: var(--stalk); padding: .25rem .75rem; cursor: pointer; min-height: 36px; }
+  .lang button[aria-pressed="true"] { background: var(--stalk); color: var(--field); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: .55rem 1.2rem; border-radius: 999px; font: inherit; font-weight: 600; text-decoration: none; border: 2px solid currentColor; cursor: pointer; }
+  .btn-solid { background: var(--stalk); color: var(--field); border-color: var(--stalk); }
+  .btn-line { background: transparent; }
+
+  /* Hero: the field */
+  .hero { background: var(--field); position: relative; overflow: hidden; padding: 1.5rem 1rem 0; }
+  .hero h1 {
+    font-family: var(--display); font-weight: 700; margin: 0; font-size: clamp(2.6rem, 12.4vw, 7.5rem); line-height: .95;
+    letter-spacing: -.02em; max-width: 10ch; position: relative; z-index: 2;
+  }
+  html[lang="hi"] .hero h1 { line-height: 1.15; font-size: clamp(2.4rem, 11.5vw, 6.6rem); letter-spacing: 0; }
+  .hero .lede { margin: 1rem 0 0; max-width: 28ch; font-size: 1.125rem; position: relative; z-index: 2; }
+  .brands-line { margin: 1.25rem 0 0; display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; font-family: var(--display); font-weight: 600; font-size: 1.35rem; position: relative; z-index: 2; }
+  .hero-still { position: relative; margin: -.5rem -2.5rem 0 auto; width: 62%; max-width: 420px; z-index: 1; }
+  .hero-still img { width: 100%; height: auto; transform: rotate(-6deg); filter: drop-shadow(0 24px 22px rgba(31,51,32,.35)); }
+  .stalks { height: 56px; margin: 0 -1rem; background:
+      repeating-linear-gradient(90deg, transparent 0 9px, rgba(85,117,47,.55) 9px 11px, transparent 11px 23px, rgba(85,117,47,.35) 23px 24px, transparent 24px 31px);
+      -webkit-mask: linear-gradient(to top, #000 30%, transparent); mask: linear-gradient(to top, #000 30%, transparent); }
+  .placeholder-note { font-size: .75rem; line-height: 1.3; background: #FFFBE6; color: #4A3B00; padding: .35rem .5rem; border-left: 3px solid var(--stalk); margin: .25rem 1rem 0 0; position: relative; z-index: 2; }
+
+  /* Dealer band */
+  .dealers { background: var(--stalk); color: #EEF2E8; padding: 1.75rem 1rem 2rem; }
+  .dealers h2 { font-family: var(--display); font-weight: 600; font-size: 1.9rem; line-height: 1.05; margin: 0; color: var(--field); }
+  .dealers p { margin: .5rem 0 0; max-width: 36ch; }
+  .ticker { list-style: none; margin: 1.25rem 0 0; padding: 0; border-top: 1px solid rgba(236,194,43,.35); }
+  .ticker li { display: flex; justify-content: space-between; gap: 1rem; padding: .65rem 0; border-bottom: 1px solid rgba(236,194,43,.2); }
+  .ticker .what { line-height: 1.3; }
+  .ticker .what small { display: block; color: #B9C6B0; font-size: .875rem; }
+  .ticker .rate { font-family: var(--display); font-weight: 700; font-size: 1.6rem; line-height: 1; font-variant-numeric: tabular-nums lining-nums; text-align: right; white-space: nowrap; }
+  .ticker .rate small { display: block; font-family: var(--text); font-weight: 600; font-size: .8rem; }
+  .up { color: #F2A28F; } .down { color: #9FD49A; } .same { color: #B9C6B0; }
+  .sample-note { font-size: .8125rem; color: #B9C6B0; margin: .9rem 0 0; }
+  .dealers .actions { margin-top: 1.25rem; display: flex; gap: .5rem; flex-wrap: wrap; }
+  .dealers .btn-solid { background: var(--field); color: var(--stalk); border-color: var(--field); }
+  .dealers .btn-line { color: var(--field); }
+
+  /* Cottonseed */
+  .product { padding: 3rem 1rem 3.5rem; position: relative; overflow: hidden; }
+  .product .word { font-family: var(--display); font-weight: 800; font-size: clamp(5rem, 34vw, 13rem); line-height: .9; color: #F3ECE4; margin: 0 0 -2.6rem -.3rem; user-select: none; }
+  .product h2 { font-family: var(--display); font-weight: 700; font-size: clamp(2.3rem, 10.5vw, 4.2rem); line-height: 1; margin: 0; max-width: 11ch; position: relative; }
+  html[lang="hi"] .product h2 { line-height: 1.18; }
+  .product .brands { margin: .8rem 0 0; font-size: 1.15rem; font-weight: 600; color: var(--boll); }
+  .product .use { margin: .4rem 0 0; max-width: 34ch; }
+  .packs { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; align-items: end; }
+  .packs li { text-align: left; }
+  .packs .tall { background: var(--mist); border-radius: 10px 10px 4px 4px; display: flex; align-items: end; padding: .5rem; }
+  .packs .qty { font-family: var(--display); font-weight: 700; font-size: 1.6rem; line-height: 1; }
+  .packs .kind { display: block; font-size: .85rem; margin-top: .35rem; color: #4B5A47; }
+  .facts { margin-top: 2.5rem; display: grid; grid-template-columns: 64px 1fr; gap: 1rem; align-items: stretch; }
+  .facts dt, .facts dd { font-size: .95rem; }
+  .facts h3 { grid-column: 1 / -1; font-family: var(--display); font-weight: 600; font-size: 1.4rem; margin: 0; }
+  .column { border: 2px solid var(--stalk); border-radius: 14px 14px 10px 10px; overflow: hidden; display: flex; flex-direction: column; min-height: 230px; background: #fff; }
+  .column span { display: block; }
+  .column .air { flex: 0 0 8%; }
+  .column .poly { flex: 54; background: #E2A93B; }
+  .column .mono { flex: 22; background: var(--oil); }
+  .column .sat { flex: 24; background: var(--boll); }
+  .facts dl { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: .45rem .75rem; align-content: start; }
+  .facts dt { color: #4B5A47; }
+  .facts dd { margin: 0; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; max-width: 7.5rem; }
+  .facts dt { white-space: nowrap; }
+  .swatch { display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; margin-right: .4rem; }
+  .source { grid-column: 1 / -1; font-size: .8125rem; color: #5A6656; margin: 0; max-width: 46ch; }
+  .product .actions { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: 2rem; }
+
+  .spec { background: var(--mist); padding: 2.5rem 1rem 3rem; }
+  .spec h2 { font-family: var(--display); margin: 0 0 1rem; font-size: 1.7rem; }
+  .spec h3 { margin: 1.75rem 0 .6rem; font-size: 1.1rem; }
+  .spec p, .spec li { max-width: 62ch; }
+  .chips { display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem; }
+  .chip { border-radius: 10px; padding: 2.6rem .6rem .5rem; font-size: .85rem; line-height: 1.25; }
+  .chip b { display: block; }
+  .specimen { background: var(--white); border-radius: 10px; padding: 1rem; }
+  .specimen .d { font-family: var(--display); font-weight: 700; font-size: 2.4rem; line-height: 1.1; margin: 0; }
+
+  @media (min-width: 900px) {
+    .concept, header.site, .hero, .dealers, .product, .spec { padding-left: max(2rem, calc((100vw - 1180px) / 2)); padding-right: max(2rem, calc((100vw - 1180px) / 2)); }
+    .hero { display: grid; grid-template-columns: 1.15fr .85fr; align-items: end; padding-top: 3rem; }
+    .hero-still { margin: 0 0 -2rem auto; width: 100%; }
+    .stalks { grid-column: 1 / -1; margin: 0 calc(-1 * max(2rem, calc((100vw - 1180px) / 2))); }
+    .dealers { display: grid; grid-template-columns: .9fr 1.1fr; column-gap: 4rem; }
+    .dealers > div:last-child { grid-column: 2; grid-row: 1 / span 2; }
+    .ticker { margin-top: 0; }
+    .product { display: grid; grid-template-columns: 1.1fr .9fr; column-gap: 4rem; }
+    .product > header, .packs, .product .actions { grid-column: 1; }
+    .facts { grid-column: 2; grid-row: 1 / span 3; align-self: end; }
+    .chips { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .column.fill span:not(.air) { transform-origin: bottom; animation: rise .9s cubic-bezier(.3,.9,.3,1) both; }
+    .column.fill .poly { animation-delay: .5s; } .column.fill .mono { animation-delay: .25s; }
+    @keyframes rise { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  }
+</style>
+</head>
+<body>
+
+<div class="concept" role="note">Concept proposal by Divora. Not the official website of National Agro Foods.</div>
+
+<header class="site">
+  <img src="assets/naf-logo-old.png" alt="National Agro Foods" width="265" height="54">
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-set-lang="hi" aria-pressed="false" lang="hi">हिं</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div>
+      <h1 id="hero-title" data-en="From Village Chang to your kadhai." data-hi="गाँव चांग से आपकी कड़ाही तक।">From Village Chang to your kadhai.</h1>
+      <p class="lede" data-en="Edible oils and vanaspati, made and packed in Bhiwani, Haryana." data-hi="खाद्य तेल और वनस्पति, भिवानी, हरियाणा में बने और पैक किए गए।">Edible oils and vanaspati, made and packed in Bhiwani, Haryana.</p>
+      <p class="brands-line"><span>Viva Lite</span><span>Wealthy</span><span lang="hi">उपहार</span><span>Rass</span></p>
+    </div>
+    <figure class="hero-still" style="margin-block-end:0">
+      <img src="assets/placeholder-jerrycan-5l.png" width="444" height="640" alt="Viva Lite GEM refined cottonseed oil, 5 litre jerry can">
+      <figcaption class="placeholder-note">Placeholder: their old pack photo (vivalite.in, 2024). The final hero is a Blender render with a real oil pour.</figcaption>
+    </figure>
+    <div class="stalks" aria-hidden="true"></div>
+  </section>
+
+  <section class="dealers" aria-labelledby="dealer-title">
+    <div>
+      <h2 id="dealer-title" data-en="Dealers: today's rates are up" data-hi="डीलर: आज के भाव जारी हो गए हैं">Dealers: today's rates are up</h2>
+      <p data-en="Published at 9:40 am. Check them, then order at today's rate from your phone." data-hi="सुबह 9:40 बजे जारी। भाव देखें और फ़ोन से आज के भाव पर ऑर्डर करें।">Published at 9:40 am. Check them, then order at today's rate from your phone.</p>
+      <div class="actions">
+        <a class="btn btn-solid" href="#dealer-title" data-en="See all rates" data-hi="सारे भाव देखें">See all rates</a>
+        <a class="btn btn-line" href="#dealer-title" data-en="Dealer login" data-hi="डीलर लॉगिन">Dealer login</a>
+      </div>
+    </div>
+    <div>
+      <ul class="ticker">
+        <li><span class="what">Viva Lite GEM <span data-en="cottonseed oil" data-hi="बिनौला तेल">cottonseed oil</span><small data-en="15 kg tin" data-hi="15 किलो टिन">15 kg tin</small></span><span class="rate">₹2,140<small class="up" data-en="▲ up ₹20" data-hi="▲ ₹20 बढ़ा">▲ up ₹20</small></span></li>
+        <li><span class="what">Wealthy <span data-en="cottonseed oil" data-hi="बिनौला तेल">cottonseed oil</span><small data-en="15 kg tin" data-hi="15 किलो टिन">15 kg tin</small></span><span class="rate">₹2,090<small class="same" data-en="no change" data-hi="कोई बदलाव नहीं">no change</small></span></li>
+        <li><span class="what"><span data-en="Uphaar" data-hi="उपहार">Uphaar</span> <span data-en="soyabean oil" data-hi="सोयाबीन तेल">soyabean oil</span><small data-en="15 L tin" data-hi="15 लीटर टिन">15 L tin</small></span><span class="rate">₹1,880<small class="down" data-en="▼ down ₹15" data-hi="▼ ₹15 घटा">▼ down ₹15</small></span></li>
+      </ul>
+      <p class="sample-note" data-en="Sample rates for demonstration. Not real prices." data-hi="डेमो के लिए नमूना भाव। ये असली कीमतें नहीं हैं।">Sample rates for demonstration. Not real prices.</p>
+    </div>
+  </section>
+
+  <section class="product" aria-labelledby="cotton-title">
+    <header>
+      <p class="word" aria-hidden="true" lang="hi">बिनौला</p>
+      <h2 id="cotton-title" data-en="Refined cottonseed oil" data-hi="रिफाइंड बिनौला तेल">Refined cottonseed oil</h2>
+      <p class="brands" data-en="Sold as Viva Lite GEM and Wealthy." data-hi="Viva Lite GEM और Wealthy के नाम से।">Sold as Viva Lite GEM and Wealthy.</p>
+      <p class="use" data-en="Light and neutral, so food keeps its own taste. Made for frying and everyday cooking." data-hi="हल्का और सादा, ताकि खाने का अपना स्वाद बना रहे। तलने और रोज़ के खाने के लिए।">Light and neutral, so food keeps its own taste. Made for frying and everyday cooking.</p>
+    </header>
+
+    <ul class="packs" aria-label="Pack sizes">
+      <li><div class="tall" style="height:64px"><span class="qty">1 L</span></div><span class="kind" data-en="pouch" data-hi="पाउच">pouch</span></li>
+      <li><div class="tall" style="height:96px"><span class="qty">5 L</span></div><span class="kind" data-en="jerry can" data-hi="जैरी कैन">jerry can</span></li>
+      <li><div class="tall" style="height:132px"><span class="qty">15 L</span></div><span class="kind" data-en="tin" data-hi="टिन">tin</span></li>
+      <li><div class="tall" style="height:140px"><span class="qty">15 kg</span></div><span class="kind" data-en="tin" data-hi="टिन">tin</span></li>
+    </ul>
+
+    <div class="facts">
+      <h3 data-en="What the label says, per 100 g" data-hi="लेबल के अनुसार, प्रति 100 ग्राम">What the label says, per 100 g</h3>
+      <div class="column" id="column" role="img" aria-label="Fat composition per 100 g: polyunsaturated 54 g, monounsaturated 22 g, saturated 24 g">
+        <span class="air"></span><span class="poly"></span><span class="mono"></span><span class="sat"></span>
+      </div>
+      <dl>
+        <dt><span class="swatch" style="background:#E2A93B"></span><span data-en="Polyunsaturated fat" data-hi="बहु असंतृप्त वसा">Polyunsaturated fat</span></dt><dd>54 g</dd>
+        <dt><span class="swatch" style="background:var(--oil)"></span><span data-en="Monounsaturated fat" data-hi="एकल असंतृप्त वसा">Monounsaturated fat</span></dt><dd>22 g</dd>
+        <dt><span class="swatch" style="background:var(--boll)"></span><span data-en="Saturated fat" data-hi="संतृप्त वसा">Saturated fat</span></dt><dd>24 g</dd>
+        <dt data-en="Trans fat" data-hi="ट्रांस वसा">Trans fat</dt><dd data-en="2% or less" data-hi="2% या कम">2% or less</dd>
+        <dt data-en="Fortified with" data-hi="फोर्टिफाइड">Fortified with</dt><dd data-en="vitamins A and D" data-hi="विटामिन A और D">vitamins A and D</dd>
+        <dt data-en="Best before" data-hi="उपयोग की अवधि">Best before</dt><dd data-en="9 months from packing" data-hi="पैकिंग से 9 महीने">9 months from packing</dd>
+      </dl>
+      <p class="source" data-en="As printed on the 2024 Viva Lite GEM 15 kg label. Still to be confirmed by National Agro Foods." data-hi="2024 के Viva Lite GEM 15 किलो लेबल पर छपे अनुसार। National Agro Foods से पुष्टि बाकी।">As printed on the 2024 Viva Lite GEM 15 kg label. Still to be confirmed by National Agro Foods.</p>
+    </div>
+
+    <div class="actions">
+      <a class="btn btn-solid" href="#dealer-title" data-en="See today's rate" data-hi="आज का भाव देखें">See today's rate</a>
+      <a class="btn btn-line" href="#dealer-title" data-en="Ask for a bulk price" data-hi="थोक भाव पूछें">Ask for a bulk price</a>
+    </div>
+  </section>
+</main>
+
+<section class="spec" aria-labelledby="spec-title">
+  <h2 id="spec-title">Direction B: Mustard field</h2>
+  <p>Built from the Haryana rabi season: a full-bleed mustard-flower yellow that nobody in the category owns, stalk-green ink and a sturdy Indian serif. The page opens like a field in January. Brand warmth comes first and dealers get a dark band just below it. The cottonseed story uses the Hindi word बिनौला as its graphic and shows the label's fat figures as layers in a column of oil.</p>
+
+  <h3>Palette</h3>
+  <div class="chips">
+    <div class="chip" style="background:#ECC22B;color:#1F3320"><b>Mustard flower</b>#ECC22B</div>
+    <div class="chip" style="background:#1F3320;color:#ECC22B"><b>Stalk green</b>#1F3320</div>
+    <div class="chip" style="background:#55752F;color:#FFFFFF"><b>Leaf</b>#55752F</div>
+    <div class="chip" style="background:#B8731A;color:#FFFFFF"><b>Poured oil</b>#B8731A</div>
+    <div class="chip" style="background:#7A5634;color:#FFFFFF"><b>Cotton boll</b>#7A5634</div>
+    <div class="chip" style="background:#FFFFFF;color:#1F3320;box-shadow:inset 0 0 0 1px #D5DACD"><b>Jerry-can white</b>#FFFFFF</div>
+    <div class="chip" style="background:#F1F3EC;color:#1F3320;box-shadow:inset 0 0 0 1px #D5DACD"><b>Mist</b>#F1F3EC</div>
+    <div class="chip" style="background:#E2A93B;color:#1F3320"><b>Oil, lit</b>#E2A93B</div>
+  </div>
+
+  <h3>Type</h3>
+  <div class="specimen">
+    <p class="d">गाँव चांग से आपकी कड़ाही तक</p>
+    <p>Eczar (Rosetta, designed by Vaibhav Singh) for headlines and rates: a warm, wedge-serif display face drawn for Devanagari and Latin together. Mukta (EkType) for reading text and interface, also in both scripts.</p>
+  </div>
+
+  <h3>Per-product colour worlds (for the 3D stories)</h3>
+  <ul>
+    <li>Cottonseed: jerry-can white, cotton boll, oil amber.</li>
+    <li>Soyabean: dry-pod tan and soft green.</li>
+    <li>Palmolein: fruit-bunch orange and frond green.</li>
+    <li>Vanaspati: granular ivory and Rass green.</li>
+    <li>Mustard: the full field yellow and seed black.</li>
+  </ul>
+
+  <h3>Motion</h3>
+  <p>One moment: when the cottonseed section comes into view, the oil column fills in its three layers. Everything else is still. Switched off when reduced motion is requested.</p>
+</section>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  function setLang(lang) {
+    root.lang = lang;
+    document.querySelectorAll('[data-en]').forEach(function (el) {
+      var t = el.getAttribute('data-' + lang);
+      if (t !== null) el.textContent = t;
+    });
+    document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-set-lang') === lang ? 'true' : 'false');
+    });
+  }
+  document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.getAttribute('data-set-lang')); });
+  });
+  var col = document.getElementById('column');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { col.classList.add('fill'); io.disconnect(); } });
+    }, { threshold: .4 });
+    io.observe(col);
+  } else { col.classList.add('fill'); }
+})();
+</script>
+</body>
+</html>

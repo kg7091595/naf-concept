@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Direction A: Tinplate (NAF concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wdth,wght@75..125,300..800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --tin: #D6DADD;
+    --tin-shade: #B4BBC1;
+    --paper: #F3F5F6;
+    --ink: #1A2230;
+    --band: #9C2820;
+    --mustard: #E0AE1A;
+    --boll: #6E4B2C;
+    --oil: #C58A1E;
+    --up: #9C2820;
+    --down: #2D6A3E;
+    --font: "Anek Devanagari", "Noto Sans Devanagari", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: var(--font); font-variation-settings: "wdth" 100;
+    font-size: 1.0625rem; line-height: 1.5;
+  }
+  :focus-visible { outline: 3px solid var(--mustard); outline-offset: 3px; border-radius: 2px; }
+  a { color: inherit; }
+  img { max-width: 100%; display: block; }
+
+  .concept {
+    background: var(--ink); color: #E9ECEE; font-size: .8125rem; line-height: 1.35;
+    padding: .5rem 1rem;
+  }
+
+  header.site {
+    display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+    padding: .75rem 1rem; background: var(--paper);
+  }
+  header.site img { height: 30px; width: auto; }
+  .lang { display: inline-flex; border: 1.5px solid var(--ink); border-radius: 999px; overflow: hidden; }
+  .lang button {
+    font: inherit; font-size: .875rem; font-weight: 600; border: 0; background: transparent; color: var(--ink);
+    padding: .3rem .7rem; cursor: pointer; min-height: 36px;
+  }
+  .lang button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  .header-actions { display: flex; align-items: center; gap: .5rem; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+    padding: .55rem 1.1rem; border-radius: 6px; font: inherit; font-weight: 650; text-decoration: none;
+    border: 2px solid var(--ink); cursor: pointer;
+  }
+  .btn-solid { background: var(--ink); color: var(--paper); }
+  .btn-line { background: transparent; color: var(--ink); }
+  .btn-small { min-height: 36px; padding: .3rem .8rem; font-size: .9rem; }
+
+  /* Hero */
+  .hero { padding: 1rem 1rem 0; position: relative; display: grid; grid-template-columns: 1fr 42%; column-gap: .5rem; }
+  .hero-text { display: contents; }
+  .hero h1 {
+    grid-column: 1 / -1; margin: 0; font-weight: 800; font-variation-settings: "wdth" 75;
+    font-size: clamp(2.9rem, 13.6vw, 7rem); line-height: .88; letter-spacing: -.01em; max-width: 11ch;
+  }
+  html[lang="hi"] .hero h1 { line-height: 1.05; font-size: clamp(2.6rem, 12vw, 6.4rem); }
+  .hero p.lede { grid-column: 1; margin: .9rem 0 0; font-size: 1.0625rem; line-height: 1.4; }
+  .hero-still { grid-column: 2; grid-row: 2 / span 2; position: relative; margin: .25rem -.5rem -4.5rem 0; z-index: 2; }
+  .hero-still img { width: 100%; height: auto; filter: drop-shadow(0 14px 14px rgba(26,34,48,.3)); }
+  .placeholder-note {
+    position: absolute; left: -.25rem; top: .25rem; max-width: 9.5rem;
+    font-size: .6875rem; line-height: 1.25; background: #FFF3C4; color: #4A3B00; padding: .25rem .4rem;
+    border-left: 3px solid var(--mustard);
+  }
+
+  /* Rate board: the tin */
+  .board {
+    position: relative; z-index: 1; margin: 1.25rem .5rem 0; border-radius: 10px; overflow: hidden;
+    background:
+      repeating-linear-gradient(180deg, rgba(255,255,255,.5) 0 1px, rgba(255,255,255,0) 1px 9px, rgba(0,0,0,.05) 9px 10px, rgba(255,255,255,0) 10px 22px),
+      linear-gradient(90deg, #C9CED2, var(--tin) 18%, #E7EAEC 50%, var(--tin) 82%, #C3C9CE);
+    box-shadow: inset 0 0 0 1px rgba(26,34,48,.15);
+  }
+  .board-band {
+    background: var(--band); color: #FBEFEA; padding: 1rem 44% .8rem 1rem;
+    display: flex; align-items: end; justify-content: space-between; gap: .75rem; flex-wrap: wrap;
+  }
+  .board-band h2 { margin: 0; font-size: 1.75rem; line-height: 1; font-weight: 750; font-variation-settings: "wdth" 80; }
+  .stamp {
+    display: inline-block; background: var(--mustard); color: var(--ink); font-weight: 650; font-size: .875rem;
+    padding: .2rem .55rem; border-radius: 4px; transform: rotate(-2deg);
+  }
+  .rates { list-style: none; margin: 0; padding: .25rem 0; }
+  .rate {
+    display: grid; grid-template-columns: 1fr auto; grid-template-areas: "name price" "meta change";
+    column-gap: .75rem; row-gap: .1rem; padding: .8rem 1rem; border-bottom: 1px solid rgba(26,34,48,.14);
+  }
+  .rate:last-child { border-bottom: 0; }
+  .rate .name { grid-area: name; font-weight: 650; line-height: 1.2; }
+  .rate .meta { grid-area: meta; font-size: .875rem; color: #3E4859; }
+  .rate .price {
+    grid-area: price; justify-self: end; font-weight: 800; font-variation-settings: "wdth" 75;
+    font-size: 2.1rem; line-height: .95; font-variant-numeric: tabular-nums;
+  }
+  .rate .change { grid-area: change; justify-self: end; font-size: .875rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .change.up { color: var(--up); }
+  .change.down { color: var(--down); }
+  .change.same { color: #4A5464; }
+  .stock-limited { color: var(--band); font-weight: 650; }
+  .board-foot { padding: .75rem 1rem 1rem; display: grid; gap: .75rem; }
+  .sample-note { font-size: .8125rem; color: #3E4859; margin: 0; }
+  .board-actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+
+  /* Cottonseed section */
+  .product { padding: 3.5rem 1rem 3rem; background: #FBFAF8; border-top: 6px solid var(--boll); margin-top: 3rem; }
+  .product h2 {
+    margin: 0; font-weight: 800; font-variation-settings: "wdth" 75; font-size: clamp(2.6rem, 12vw, 5rem); line-height: .9;
+    max-width: 10ch;
+  }
+  html[lang="hi"] .product h2 { line-height: 1.05; }
+  .product .brands { margin: .9rem 0 0; font-size: 1.125rem; }
+  .product .use { margin: .5rem 0 0; max-width: 36ch; color: #3E4859; }
+  .packs { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid var(--ink); }
+  .packs li { padding: .8rem .2rem .9rem; border-bottom: 1px solid rgba(26,34,48,.2); }
+  .packs li:nth-child(odd) { border-right: 1px solid rgba(26,34,48,.2); padding-right: .8rem; }
+  .packs li:nth-child(even) { padding-left: .8rem; }
+  .packs .qty { display: block; font-weight: 800; font-variation-settings: "wdth" 75; font-size: 3rem; line-height: .9; }
+  .packs .kind { font-size: .95rem; color: #3E4859; }
+  .facts { margin-top: 2.25rem; }
+  .facts h3 { margin: 0 0 .75rem; font-size: 1.25rem; font-weight: 700; }
+  .bar { display: flex; height: 44px; border-radius: 6px; overflow: hidden; }
+  .bar span { display: flex; align-items: center; padding-left: .5rem; color: #fff; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .bar .sat { background: var(--boll); flex: 24; }
+  .bar .mono { background: var(--oil); flex: 22; color: var(--ink); }
+  .bar .poly { background: var(--ink); flex: 54; }
+  .facts dl { display: grid; grid-template-columns: 1fr auto; margin: .75rem 0 0; gap: .35rem .75rem; }
+  .facts dt { color: #3E4859; }
+  .facts dd { margin: 0; font-weight: 650; text-align: right; font-variant-numeric: tabular-nums; }
+  .swatch { display: inline-block; width: .7rem; height: .7rem; border-radius: 2px; margin-right: .4rem; vertical-align: baseline; }
+  .source { font-size: .8125rem; color: #4A5464; margin: .9rem 0 0; max-width: 46ch; }
+  .product-actions { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: 2rem; }
+
+  /* Spec (for Kartik, English only) */
+  .spec { background: var(--ink); color: #E9ECEE; padding: 2.5rem 1rem 3rem; }
+  .spec h2 { margin: 0 0 1rem; font-size: 1.5rem; }
+  .spec h3 { margin: 1.75rem 0 .6rem; font-size: 1.1rem; }
+  .spec p, .spec li { max-width: 62ch; color: #C9D0D6; }
+  .chips { display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem; }
+  .chip { border-radius: 6px; padding: 2.6rem .6rem .5rem; font-size: .85rem; line-height: 1.25; }
+  .chip b { display: block; }
+  .specimen { background: var(--paper); color: var(--ink); border-radius: 8px; padding: 1rem; }
+  .specimen .d { font-weight: 800; font-variation-settings: "wdth" 75; font-size: 2.6rem; line-height: .95; margin: 0; }
+  .specimen .b { margin: .6rem 0 0; }
+
+  @media (min-width: 900px) {
+    .concept, header.site, .hero, .product, .spec { padding-left: max(2rem, calc((100vw - 1180px) / 2)); padding-right: max(2rem, calc((100vw - 1180px) / 2)); }
+    .hero { grid-template-columns: 1.2fr .8fr; align-items: end; padding-top: 2.5rem; }
+    .hero h1 { grid-column: 1; }
+    .hero p.lede { grid-column: 1; max-width: 34ch; }
+    .hero-still { grid-row: 1 / span 2; margin: 0 0 -7rem auto; width: 78%; }
+    .board { margin: 2rem max(2rem, calc((100vw - 1180px) / 2)) 0; }
+    .board-band { padding: 1.25rem 32% 1rem 1.25rem; }
+    .rates { display: grid; grid-template-columns: 1fr 1fr; }
+    .rate:nth-child(odd) { border-right: 1px solid rgba(26,34,48,.14); }
+    .board-foot { grid-template-columns: 1fr auto; align-items: center; }
+    .product { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4rem; }
+    .product > header { grid-column: 1; }
+    .packs { grid-column: 1; }
+    .facts { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; align-self: start; }
+    .packs { grid-template-columns: repeat(4, 1fr); }
+    .packs li, .packs li:nth-child(odd), .packs li:nth-child(even) { border-right: 1px solid rgba(26,34,48,.2); padding: .8rem; }
+    .chips { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .board.publishing .stamp { animation: stamp .45s cubic-bezier(.2,1.4,.4,1) .9s both; }
+    @keyframes stamp { from { opacity: 0; transform: rotate(-12deg) scale(1.6); } to { opacity: 1; transform: rotate(-2deg) scale(1); } }
+  }
+</style>
+</head>
+<body>
+
+<div class="concept" role="note">Concept proposal by Divora. Not the official website of National Agro Foods.</div>
+
+<header class="site">
+  <img src="assets/naf-logo-old.png" alt="National Agro Foods" width="265" height="54">
+  <div class="header-actions">
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-set-lang="hi" aria-pressed="false" lang="hi">हिं</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-text">
+      <h1 id="hero-title" data-en="Today's rate, straight from the plant." data-hi="आज का भाव, सीधे प्लांट से।">Today's rate, straight from the plant.</h1>
+      <p class="lede" data-en="Edible oils and vanaspati, made and packed in Village Chang, Bhiwani." data-hi="खाद्य तेल और वनस्पति, गाँव चांग, भिवानी में बने और पैक किए गए।">Edible oils and vanaspati, made and packed in Village Chang, Bhiwani.</p>
+    </div>
+    <figure class="hero-still" style="margin-block:0">
+      <img src="assets/placeholder-tin-15kg.png" width="490" height="640" alt="Viva Lite GEM refined cottonseed oil, 15 kg tin">
+      <figcaption class="placeholder-note">Placeholder: old pack photo. Final is a Blender render.</figcaption>
+    </figure>
+  </section>
+
+  <section class="board" id="board" aria-labelledby="board-title">
+    <div class="board-band">
+      <h2 id="board-title" data-en="Today's rates" data-hi="आज के भाव">Today's rates</h2>
+      <span class="stamp" data-en="Published 9:40 am" data-hi="सुबह 9:40 बजे जारी">Published 9:40 am</span>
+    </div>
+    <ul class="rates">
+      <li class="rate">
+        <span class="name">Viva Lite GEM <span data-en="cottonseed oil" data-hi="बिनौला तेल">cottonseed oil</span></span>
+        <span class="price" data-rate="2140" data-from="2120">₹2,140</span>
+        <span class="meta"><span data-en="15 kg tin" data-hi="15 किलो टिन">15 kg tin</span>, <span data-en="in stock" data-hi="स्टॉक में">in stock</span></span>
+        <span class="change up"><span aria-hidden="true">▲</span> <span class="sr" data-en="up ₹20" data-hi="₹20 बढ़ा">up ₹20</span></span>
+      </li>
+      <li class="rate">
+        <span class="name">Viva Lite GEM <span data-en="cottonseed oil" data-hi="बिनौला तेल">cottonseed oil</span></span>
+        <span class="price" data-rate="1950" data-from="1930">₹1,950</span>
+        <span class="meta"><span data-en="15 L tin" data-hi="15 लीटर टिन">15 L tin</span>, <span data-en="in stock" data-hi="स्टॉक में">in stock</span></span>
+        <span class="change up"><span aria-hidden="true">▲</span> <span data-en="up ₹20" data-hi="₹20 बढ़ा">up ₹20</span></span>
+      </li>
+      <li class="rate">
+        <span class="name">Wealthy <span data-en="cottonseed oil" data-hi="बिनौला तेल">cottonseed oil</span></span>
+        <span class="price" data-rate="2090" data-from="2090">₹2,090</span>
+        <span class="meta"><span data-en="15 kg tin" data-hi="15 किलो टिन">15 kg tin</span>, <span data-en="in stock" data-hi="स्टॉक में">in stock</span></span>
+        <span class="change same" data-en="no change" data-hi="कोई बदलाव नहीं">no change</span>
+      </li>
+      <li class="rate">
+        <span class="name"><span data-en="Uphaar" data-hi="उपहार">Uphaar</span> <span data-en="soyabean oil" data-hi="सोयाबीन तेल">soyabean oil</span></span>
+        <span class="price" data-rate="1880" data-from="1895">₹1,880</span>
+        <span class="meta"><span data-en="15 L tin" data-hi="15 लीटर टिन">15 L tin</span>, <span data-en="in stock" data-hi="स्टॉक में">in stock</span></span>
+        <span class="change down"><span aria-hidden="true">▼</span> <span data-en="down ₹15" data-hi="₹15 घटा">down ₹15</span></span>
+      </li>
+      <li class="rate">
+        <span class="name">Rass <span data-en="vanaspati" data-hi="वनस्पति">vanaspati</span></span>
+        <span class="price" data-rate="2230" data-from="2220">₹2,230</span>
+        <span class="meta"><span data-en="15 kg tin" data-hi="15 किलो टिन">15 kg tin</span>, <span class="stock-limited" data-en="limited stock" data-hi="सीमित स्टॉक">limited stock</span></span>
+        <span class="change up"><span aria-hidden="true">▲</span> <span data-en="up ₹10" data-hi="₹10 बढ़ा">up ₹10</span></span>
+      </li>
+      <li class="rate">
+        <span class="name">Rass <span data-en="vanaspati" data-hi="वनस्पति">vanaspati</span></span>
+        <span class="price" data-rate="155" data-from="154">₹155</span>
+        <span class="meta"><span data-en="1 L pouch" data-hi="1 लीटर पाउच">1 L pouch</span>, <span data-en="in stock" data-hi="स्टॉक में">in stock</span></span>
+        <span class="change up"><span aria-hidden="true">▲</span> <span data-en="up ₹1" data-hi="₹1 बढ़ा">up ₹1</span></span>
+      </li>
+    </ul>
+    <div class="board-foot">
+      <p class="sample-note" data-en="Sample rates for demonstration. Not real prices. Vanaspati and soyabean packs are still to be confirmed by the company." data-hi="डेमो के लिए नमूना भाव। ये असली कीमतें नहीं हैं। वनस्पति और सोयाबीन के पैक की पुष्टि कंपनी से बाकी है।">Sample rates for demonstration. Not real prices. Vanaspati and soyabean packs are still to be confirmed by the company.</p>
+      <div class="board-actions">
+        <a class="btn btn-solid" href="#board" data-en="Order at today's rate" data-hi="आज के भाव पर ऑर्डर करें">Order at today's rate</a>
+        <a class="btn btn-line" href="#board" data-en="Dealer login" data-hi="डीलर लॉगिन">Dealer login</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="product" aria-labelledby="cotton-title">
+    <header>
+      <h2 id="cotton-title" data-en="Refined cottonseed oil" data-hi="रिफाइंड बिनौला तेल">Refined cottonseed oil</h2>
+      <p class="brands" data-en="Sold as Viva Lite GEM and Wealthy." data-hi="Viva Lite GEM और Wealthy के नाम से।">Sold as Viva Lite GEM and Wealthy.</p>
+      <p class="use" data-en="Light and neutral, so food keeps its own taste. Made for frying and everyday cooking." data-hi="हल्का और सादा, ताकि खाने का अपना स्वाद बना रहे। तलने और रोज़ के खाने के लिए।">Light and neutral, so food keeps its own taste. Made for frying and everyday cooking.</p>
+    </header>
+
+    <ul class="packs" aria-label="Pack sizes">
+      <li><span class="qty">1 L</span><span class="kind" data-en="pouch" data-hi="पाउच">pouch</span></li>
+      <li><span class="qty">5 L</span><span class="kind" data-en="jerry can" data-hi="जैरी कैन">jerry can</span></li>
+      <li><span class="qty">15 L</span><span class="kind" data-en="tin" data-hi="टिन">tin</span></li>
+      <li><span class="qty">15 kg</span><span class="kind" data-en="tin, 16.48 L" data-hi="टिन, 16.48 लीटर">tin, 16.48 L</span></li>
+    </ul>
+
+    <div class="facts">
+      <h3 data-en="What the label says, per 100 g" data-hi="लेबल के अनुसार, प्रति 100 ग्राम">What the label says, per 100 g</h3>
+      <div class="bar" role="img" aria-label="Fat composition per 100 g: saturated 24 g, monounsaturated 22 g, polyunsaturated 54 g">
+        <span class="sat">24</span><span class="mono">22</span><span class="poly">54</span>
+      </div>
+      <dl>
+        <dt><span class="swatch" style="background:var(--boll)"></span><span data-en="Saturated fat" data-hi="संतृप्त वसा">Saturated fat</span></dt><dd>24 g</dd>
+        <dt><span class="swatch" style="background:var(--oil)"></span><span data-en="Monounsaturated fat" data-hi="एकल असंतृप्त वसा">Monounsaturated fat</span></dt><dd>22 g</dd>
+        <dt><span class="swatch" style="background:var(--ink)"></span><span data-en="Polyunsaturated fat" data-hi="बहु असंतृप्त वसा">Polyunsaturated fat</span></dt><dd>54 g</dd>
+        <dt data-en="Trans fat" data-hi="ट्रांस वसा">Trans fat</dt><dd data-en="not more than 2%" data-hi="2% से अधिक नहीं">not more than 2%</dd>
+        <dt data-en="Fortified with" data-hi="फोर्टिफाइड">Fortified with</dt><dd data-en="vitamins A and D" data-hi="विटामिन A और D">vitamins A and D</dd>
+        <dt data-en="Best before" data-hi="उपयोग की अवधि">Best before</dt><dd data-en="9 months from packing" data-hi="पैकिंग से 9 महीने">9 months from packing</dd>
+      </dl>
+      <p class="source" data-en="As printed on the 2024 Viva Lite GEM 15 kg label. Still to be confirmed by National Agro Foods." data-hi="2024 के Viva Lite GEM 15 किलो लेबल पर छपे अनुसार। National Agro Foods से पुष्टि बाकी।">As printed on the 2024 Viva Lite GEM 15 kg label. Still to be confirmed by National Agro Foods.</p>
+    </div>
+
+    <div class="product-actions">
+      <a class="btn btn-solid" href="#board" data-en="See today's rate" data-hi="आज का भाव देखें">See today's rate</a>
+      <a class="btn btn-line" href="#board" data-en="Ask for a bulk price" data-hi="थोक भाव पूछें">Ask for a bulk price</a>
+    </div>
+  </section>
+</main>
+
+<section class="spec" aria-labelledby="spec-title">
+  <h2 id="spec-title">Direction A: Tinplate</h2>
+  <p>Built from the 15 kg tin a dealer stacks every day. The rate board is the tin itself: brushed tinplate with fine ribbing, under the printed red band that runs across the top of their real tins. One Indian typeface does all the work at two widths: condensed and heavy for rates and headlines, normal width for reading. Numbers are the heroes. Everything else stays quiet.</p>
+
+  <h3>Palette</h3>
+  <div class="chips">
+    <div class="chip" style="background:#D6DADD;color:#1A2230"><b>Tinplate</b>#D6DADD</div>
+    <div class="chip" style="background:#1A2230;color:#F3F5F6;box-shadow:inset 0 0 0 1px #3A4352"><b>Lacquer ink</b>#1A2230</div>
+    <div class="chip" style="background:#9C2820;color:#FBEFEA"><b>Tin band red</b>#9C2820</div>
+    <div class="chip" style="background:#E0AE1A;color:#1A2230"><b>Mustard stamp</b>#E0AE1A</div>
+    <div class="chip" style="background:#6E4B2C;color:#FBFAF8"><b>Cotton boll</b>#6E4B2C</div>
+    <div class="chip" style="background:#C58A1E;color:#1A2230"><b>Oil</b>#C58A1E</div>
+    <div class="chip" style="background:#F3F5F6;color:#1A2230"><b>Jerry-can white</b>#F3F5F6</div>
+    <div class="chip" style="background:#2D6A3E;color:#F3F5F6"><b>Rate down</b>#2D6A3E</div>
+  </div>
+
+  <h3>Type</h3>
+  <div class="specimen">
+    <p class="d">₹2,140 आज का भाव</p>
+    <p class="b">Anek Devanagari (EkType), one variable family covering Hindi and English. Width 75 and weight 800 for rates and headlines; width 100 and weight 400 to 650 for text. Rates use tabular figures so columns line up.</p>
+  </div>
+
+  <h3>Per-product colour worlds (for the 3D stories)</h3>
+  <ul>
+    <li>Cottonseed: tinplate, cotton-boll brown, oil amber.</li>
+    <li>Soyabean: pale bean green and husk beige against tin.</li>
+    <li>Palmolein: fruit orange-red and deep frond green.</li>
+    <li>Vanaspati: warm granular white and the Rass leaf green.</li>
+    <li>Mustard: flower yellow and seed near-black.</li>
+  </ul>
+
+  <h3>Motion</h3>
+  <p>One moment: on load the rates tick to today's numbers and the "Published" stamp lands. Nothing else moves unless the visitor acts. Switched off when reduced motion is requested.</p>
+</section>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  function setLang(lang) {
+    root.lang = lang;
+    document.querySelectorAll('[data-en]').forEach(function (el) {
+      var t = el.getAttribute('data-' + lang);
+      if (t !== null) el.textContent = t;
+    });
+    document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-set-lang') === lang ? 'true' : 'false');
+    });
+    renderRates(false);
+  }
+  document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.getAttribute('data-set-lang')); });
+  });
+
+  var fmt = new Intl.NumberFormat('en-IN');
+  function renderRates(animate) {
+    var prices = document.querySelectorAll('.price[data-rate]');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    prices.forEach(function (el) {
+      var to = +el.getAttribute('data-rate'), from = +el.getAttribute('data-from');
+      if (!animate || reduce || from === to) { el.textContent = '₹' + fmt.format(to); return; }
+      var start = null, dur = 900;
+      function step(ts) {
+        if (!start) start = ts;
+        var p = Math.min(1, (ts - start) / dur), e = 1 - Math.pow(1 - p, 3);
+        el.textContent = '₹' + fmt.format(Math.round(from + (to - from) * e));
+        if (p < 1) requestAnimationFrame(step);
+      }
+      el.textContent = '₹' + fmt.format(from);
+      requestAnimationFrame(step);
+    });
+  }
+  document.getElementById('board').classList.add('publishing');
+  renderRates(true);
+})();
+</script>
+</body>
+</html>
