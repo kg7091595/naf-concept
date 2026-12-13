@@ -24,7 +24,32 @@ export function ProductList({ lang }: { lang: Locale }) {
   );
 }
 
-/** A light tint of the product colour for the big Hindi word. */
+/**
+ * The product colour for the big Hindi word, readable as large text on white (3.3:1, above
+ * the WCAG 3:1 floor). Colours that already pass are used as they are; light ones are mixed
+ * toward the stalk green only as far as needed.
+ */
 function tint(hex: string) {
-  return `color-mix(in srgb, ${hex} 38%, white)`;
+  const rgb = toRgb(hex);
+  const white: Rgb = [255, 255, 255];
+  const stalk = toRgb("#1f3320");
+  for (let t = 100; t >= 0; t--) {
+    const c = mix(rgb, stalk, t / 100);
+    if (contrast(c, white) >= 3.3) return toHex(c);
+  }
+  return "#1f3320";
 }
+
+type Rgb = [number, number, number];
+const toRgb = (h: string): Rgb => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)) as Rgb;
+const toHex = (c: Rgb) => "#" + c.map((v) => v.toString(16).padStart(2, "0")).join("");
+const mix = (a: Rgb, b: Rgb, t: number): Rgb => a.map((v, i) => Math.round(v * t + b[i] * (1 - t))) as Rgb;
+const channel = (v: number) => {
+  const c = v / 255;
+  return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+};
+const luminance = (c: Rgb) => 0.2126 * channel(c[0]) + 0.7152 * channel(c[1]) + 0.0722 * channel(c[2]);
+const contrast = (a: Rgb, b: Rgb) => {
+  const [x, y] = [luminance(a), luminance(b)];
+  return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+};

@@ -33,6 +33,7 @@ export function ProductStory({ lang, story, posters, posterAlt, brands, children
   const mode: Mode = choice ?? auto.mode;
   const reason = choice ? "user" : auto.reason;
   const [near, setNear] = useState(false);
+  const [armed, setArmed] = useState(false);
   const [inView, setInView] = useState(false);
   const [ready, setReady] = useState(false);
   const [active, setActive] = useState(0);
@@ -51,6 +52,24 @@ export function ProductStory({ lang, story, posters, posterAlt, brands, children
     );
     io.observe(el);
     return () => io.disconnect();
+  }, []);
+
+  // 1b. Hold the 3D download until the person shows intent (scrolls, taps, types) and the
+  //     page is idle, so the first screen is just the poster and nothing blocks it.
+  useEffect(() => {
+    const kinds = ["scroll", "wheel", "pointerdown", "keydown", "touchstart"] as const;
+    let idle = 0;
+    const arm = () => {
+      kinds.forEach((k) => window.removeEventListener(k, arm));
+      const go = () => setArmed(true);
+      idle = typeof window.requestIdleCallback === "function" ? window.requestIdleCallback(go, { timeout: 800 }) : window.setTimeout(go, 200);
+    };
+    kinds.forEach((k) => window.addEventListener(k, arm, { passive: true, once: true }));
+    return () => {
+      kinds.forEach((k) => window.removeEventListener(k, arm));
+      if (typeof window.cancelIdleCallback === "function") window.cancelIdleCallback(idle);
+      window.clearTimeout(idle);
+    };
   }, []);
 
   // 2. Which text beat is in the middle of the screen (drives the posters).
@@ -112,7 +131,7 @@ export function ProductStory({ lang, story, posters, posterAlt, brands, children
     };
   }, [mode, near]);
 
-  const show3d = mode === "3d" && near;
+  const show3d = mode === "3d" && near && (armed || choice === "3d");
   const tx = t[lang];
 
   return (

@@ -62,7 +62,7 @@ Every item here appears on the concept site as a clearly marked placeholder unti
 |---|---|---|
 | CN-50 | Approval of the edited Motto, Vision, Mission and Values text | old text, needs a copy edit |
 | CN-51 | Recipes they own, or approval for new ones we write | old recipes look copied; not reused |
-| CN-52 | A Hindi reviewer for Hindi copy, if Hindi is included | none |
+| CN-52 | A Hindi reviewer for Hindi copy, if Hindi is included | every page has Hindi written by us, not yet checked by a native reviewer; brand and company names stay in English where the packs print them that way |
 | CN-53 | Approval of any claim wording (Schedule IIA, FSSAI) before it is published | none; the concept has no health claims |
 | CN-54 | Rights to any photo the client supplies | n/a |
 | CN-55 | Cooking uses they want to stand behind for each oil (the stories end on one) | cottonseed shows frying puris; no smoke point is stated until a lab value exists (CN-28) |
@@ -74,3 +74,5 @@ Every item here appears on the concept site as a clearly marked placeholder unti
 | P-01 | Agency and pitcher, for the banner and the proposal | **Divora**; pitched by **Divyansh Khattar**. Built by Kartik, who does not appear in the pitch. Banner: "Concept proposal by Divora. Not the official website of National Agro Foods." |
 | P-02 | Pitch date | none fixed. The proposal timeline uses weeks from the start date, not calendar dates. |
 | P-03 | Screenshots of the old sites, if you have any of your own | open |
+| P-04 | Concept passcode, to give the client | set in `.env.local` locally and as `CONCEPT_PASSCODE` in the host's environment settings; never in the repo. Choose a new one before sharing the preview. |
+| P-05 | `SITE_URL` for the deployment | needed so link previews (Open Graph images) point at the right host; see `.env.example` |
