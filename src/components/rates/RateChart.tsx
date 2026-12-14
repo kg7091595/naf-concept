@@ -57,7 +57,7 @@ export function RateChart({ title, values, lang }: { title: string; values: numb
 
   const h = hover;
   return (
-    <figure className="rate-chart">
+    <figure className="rate-chart spot">
       <figcaption id={`${id}-t`}>{title}</figcaption>
       <div className="rate-chart-plot">
         <svg

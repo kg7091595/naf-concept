@@ -59,7 +59,7 @@ export default async function QualityPage({ params }: PageProps<"/[lang]/quality
   const t = copy[lang];
   return (
     <>
-      <header className="page-head">
+      <header className="page-head tone-teal">
         <h1>{t.title}</h1>
         <p>{t.lede}</p>
       </header>

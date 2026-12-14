@@ -11,6 +11,7 @@ import { ui } from "@/content/dict";
 import { hasLocale, SITE_URL, type Locale } from "@/content/i18n";
 import { cottonseedLabel, getProduct, products, type Product } from "@/content/products";
 import { share } from "@/lib/share";
+import { readableAccent } from "@/lib/color";
 import cottonseedStory from "@/content/stories/cottonseed.json";
 
 /** Every product page is prerendered whole; a click waits for that page rather than showing a skeleton. */
@@ -73,7 +74,12 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
   const p = getProduct(slug);
   if (!p) notFound();
   const t = copy[lang];
-  const world = { ["--stage" as string]: p.world.stage, ["--ink" as string]: p.world.ink, ["--accent" as string]: p.world.accent };
+  // The big Hindi word uses the accent only where it reads on the stage colour (3:1); otherwise the ink.
+  const world = {
+    ["--stage" as string]: p.world.stage,
+    ["--ink" as string]: p.world.ink,
+    ["--accent" as string]: readableAccent(p.world.accent, p.world.stage, p.world.ink),
+  };
 
   const productLd = {
     "@context": "https://schema.org",
@@ -143,7 +149,7 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
         </section>
       )}
 
-      <section className="section" aria-labelledby="packs-title" style={{ background: "var(--mist)" }}>
+      <section className="section alt" aria-labelledby="packs-title">
         <h2 id="packs-title" className="section-head">
           {t.packs}
         </h2>
@@ -273,7 +279,7 @@ function CottonseedStory({ lang, p }: { lang: Locale; p: Product }) {
       <ProductStory lang={lang} story={cottonseedStory as unknown as Story} posters="/posters/cottonseed" posterAlt={s.alt} brands={s.brands}>
         {s.beats.map((b, i) => (
           <div key={b.h} className="story-beat" data-beat={i}>
-            <div className="story-card">
+            <div className="story-card spot">
               <h2>{b.h}</h2>
               <p>{b.p}</p>
               {i === 1 && (

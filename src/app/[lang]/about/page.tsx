@@ -63,7 +63,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
   const t = copy[lang];
   return (
     <>
-      <header className="page-head" style={{ background: "var(--field)" }}>
+      <header className="page-head tone-teal">
         <h1>{t.title}</h1>
         <p>{t.lede}</p>
       </header>

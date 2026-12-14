@@ -93,7 +93,7 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
             </Link>
           </div>
         </section>
-        <section className="section" style={{ background: "var(--mist)" }}>
+        <section className="section alt">
           <h2 style={{ fontSize: "1.6rem", marginBottom: "1rem" }}>{t.write}</h2>
           <DemoForm
             id="contact"

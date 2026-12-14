@@ -153,8 +153,8 @@ function Login({ lang }: { lang: Locale }) {
   const tx = T[lang];
   const [error, setError] = useState(false);
   return (
-    <section className="section">
-      <div className="gate-card" style={{ boxShadow: "none", border: "2px solid var(--stalk)" }}>
+    <section className="gate">
+      <div className="gate-card">
         <h2>{tx.loginTitle}</h2>
         <p>{tx.loginBody}</p>
         <form
@@ -301,7 +301,7 @@ function Board({ lang }: { lang: Locale }) {
             const n = qty[s.id] ?? 0;
             const out = r.stock === "out";
             return (
-              <li key={s.id} className="rate-row" data-picked={n > 0 ? "1" : "0"}>
+              <li key={s.id} className="rate-row spot" data-picked={n > 0 ? "1" : "0"}>
                 <div className="rr-what">
                   <span className="rr-name">{skuName(s, lang)}</span>
                   <span className="rr-pack">{s.pack[lang]}</span>
@@ -352,7 +352,7 @@ function Board({ lang }: { lang: Locale }) {
           </div>
         )}
 
-        <aside className="totals" aria-live="polite">
+        <aside className="totals spot" aria-live="polite">
           <h2>{tx.totals}</h2>
           {picked.length ? (
             <dl>

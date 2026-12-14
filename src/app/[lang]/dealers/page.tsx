@@ -94,10 +94,10 @@ export default async function DealersPage({ params }: PageProps<"/[lang]/dealers
   const t = copy[lang];
   return (
     <>
-      <header className="page-head" style={{ background: "var(--stalk)", color: "#eef2e8" }}>
-        <h1 style={{ color: "var(--field)" }}>{t.title}</h1>
+      <header className="page-head">
+        <h1>{t.title}</h1>
         <p>{t.lede}</p>
-        <div className="actions on-dark" style={{ marginTop: "1.25rem" }}>
+        <div className="actions">
           <Link className="btn btn-solid" href={`/${lang}/dealers/rates`}>
             {ui.dealerLogin[lang]}
           </Link>
@@ -116,7 +116,7 @@ export default async function DealersPage({ params }: PageProps<"/[lang]/dealers
         </h2>
         <ol className="steps">
           {t.steps.map(([h, p]) => (
-            <li key={h}>
+            <li key={h} className="spot reveal">
               <h3>{h}</h3>
               <p>{p}</p>
             </li>
@@ -137,7 +137,7 @@ export default async function DealersPage({ params }: PageProps<"/[lang]/dealers
           <p style={{ margin: ".4rem 0 1.25rem" }}>{t.becomeBody}</p>
           <DemoForm id="become" lang={lang} fields={becomeFields(lang)} submit={t.send} />
         </section>
-        <section className="section" id="bulk" aria-labelledby="bulk-title" style={{ background: "var(--mist)" }}>
+        <section className="section alt" id="bulk" aria-labelledby="bulk-title">
           <h2 id="bulk-title">{t.bulk}</h2>
           <p style={{ margin: ".4rem 0 .5rem" }}>{t.bulkBody}</p>
           <p style={{ marginBottom: "1.25rem" }}>

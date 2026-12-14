@@ -43,7 +43,7 @@ export default async function KitchenPage({ params }: PageProps<"/[lang]/kitchen
   const t = copy[lang];
   return (
     <>
-      <header className="page-head" style={{ background: "var(--oil-lit)" }}>
+      <header className="page-head tone-sun">
         <h1>{t.title}</h1>
         <p>{t.lede}</p>
       </header>
