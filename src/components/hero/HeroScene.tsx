@@ -105,8 +105,20 @@ function makeDissolving(source: THREE.Material, u: DissolveUniforms) {
         "#include <clipping_planes_fragment>",
         "#include <clipping_planes_fragment>\nfloat dF = dField(vDPos, uYRange);\nif (dF < uDissolve) discard;\nfloat dEdge = (1.0 - smoothstep(0.0, 0.05, dF - uDissolve)) * step(0.0001, uDissolve);",
       )
-      .replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\ntotalEmissiveRadiance += uEdge * dEdge * 4.0;");
+      .replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\ntotalEmissiveRadiance += uEdge * dEdge * 4.0;")
+      // Inside faces only show through the burning hole: paint them as glowing embers,
+      // hottest near the edge, so the pack reads as solid material burning away, not a shell.
+      .replace(
+        "#include <dithering_fragment>",
+        `#include <dithering_fragment>
+if (!gl_FrontFacing) {
+  float heat = 1.0 - smoothstep(0.0, 0.22, dF - uDissolve);
+  gl_FragColor = vec4(mix(vec3(0.42, 0.13, 0.03), uEdge * 1.6, heat), 1.0);
+}`,
+      );
   };
+  // Both sides, so the inside can glow; a closed pack hides its inner faces until it burns.
+  m.side = THREE.DoubleSide;
   m.customProgramCacheKey = () => "naf-dissolve";
   return m;
 }
@@ -202,14 +214,15 @@ function sampleSurface(root: THREE.Object3D, count: number, rand: () => number) 
 /* Layout: real relative sizes (all packs share one scale), arranged as a loose still life. */
 const SCALE = 1.85;
 const LAYOUT: { name: string; pos: [number, number, number]; ry: number; phase: number }[] = [
-  { name: "Tin15kg", pos: [0.05, 0.02, -0.15], ry: -0.35, phase: 0 },
-  { name: "Jerry5L", pos: [-0.5, -0.12, 0.2], ry: 0.45, phase: 1.7 },
-  { name: "Pouch1L", pos: [0.52, -0.1, 0.25], ry: -0.55, phase: 3.1 },
+  { name: "Tin15kg", pos: [0.0, 0.05, -0.24], ry: -0.32, phase: 0 },
+  { name: "Jerry5L", pos: [-0.47, -0.09, 0.12], ry: 0.55, phase: 1.7 },
+  { name: "Pouch1L", pos: [0.47, -0.07, 0.14], ry: -0.5, phase: 3.1 },
 ];
+/* Bolls rest along one ground line in front of the packs, evenly spaced: x, y, z, size. */
 const BOLLS: [number, number, number, number][] = [
-  [-0.18, -0.46, 0.55, 0.9],
-  [0.25, -0.5, 0.62, 1.1],
-  [0.85, -0.42, -0.25, 0.8],
+  [-0.55, -0.41, 0.42, 0.8],
+  [0.02, -0.44, 0.5, 0.95],
+  [0.56, -0.4, 0.4, 0.78],
 ];
 
 type PackState = {
@@ -296,10 +309,11 @@ function Packs({ model, onReady, onGrab }: HeroSceneProps) {
     return g;
   }, [gltf]);
 
-  // Track the pointer over the whole canvas for the gentle parallax.
+  // Track the mouse over the whole page for the gentle parallax.
   useEffect(() => {
     const el = gl.domElement;
     const move = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return; // a finger scrolling the page should not tilt the scene
       const r = el.getBoundingClientRect();
       pointer.current.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     };
@@ -368,10 +382,10 @@ function Packs({ model, onReady, onGrab }: HeroSceneProps) {
     const dt = Math.min(delta, 1 / 30);
     const t = state.clock.elapsedTime;
 
-    // Frame the group: pull back on narrow screens so all three packs fit.
     const aspect = size.width / size.height;
-    const k = Math.max(1, 1.15 / aspect);
-    camera.position.set(pointer.current.x * 0.08, 0.15 + pointer.current.y * 0.05, 3.1 * k);
+    // Closest distance at which the group (about 1.7 units wide) still fits with a margin.
+    const dist = Math.max(2.95, 3.2 / aspect) * (size.width < 600 ? 1.1 : 1); // phones: a little more margin
+    camera.position.set(pointer.current.x * 0.08, 0.15 + pointer.current.y * 0.05, dist);
     camera.lookAt(0, -0.05, 0);
 
     if (root.current) {

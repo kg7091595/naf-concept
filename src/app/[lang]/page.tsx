@@ -19,8 +19,8 @@ const copy = {
     hint: "Drag a pack to spin it. Tap it to scatter.",
     live: "Today's rates",
     lede: "Edible oils and vanaspati, made and packed in Bhiwani, Haryana.",
-    still: "3D render with a concept label.",
-    still_alt: "Viva Lite GEM refined cottonseed oil, 5 litre jerry can, beside two cotton bolls",
+    still: "3D renders with concept labels.",
+    still_alt: "Viva Lite GEM refined cottonseed oil in a 5 litre jerry can, a 15 kg tin and a 1 litre pack, with cotton bolls",
     dealers: "Dealers: today's rates are up",
     dealersBody: "Check them, then order at today's rate from your phone.",
     products: "What we make",
@@ -38,8 +38,8 @@ const copy = {
     hint: "पैक को घुमाने के लिए खींचें। बिखेरने के लिए टैप करें।",
     live: "आज के भाव",
     lede: "खाद्य तेल और वनस्पति, भिवानी, हरियाणा में बने और पैक किए गए।",
-    still: "कॉन्सेप्ट लेबल वाला 3D रेंडर।",
-    still_alt: "Viva Lite GEM रिफाइंड बिनौला तेल, 5 लीटर जैरी कैन, दो कपास के डोडों के साथ",
+    still: "कॉन्सेप्ट लेबल वाले 3D रेंडर।",
+    still_alt: "Viva Lite GEM रिफाइंड बिनौला तेल: 5 लीटर जैरी कैन, 15 किलो टिन और 1 लीटर पैक, कपास के डोडों के साथ",
     dealers: "डीलर: आज के भाव जारी हो गए हैं",
     dealersBody: "भाव देखें और फ़ोन से आज के भाव पर ऑर्डर करें।",
     products: "हम क्या बनाते हैं",
@@ -92,7 +92,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <li>Rass</li>
           </ul>
         </div>
-        <HeroStage poster="/images/hero-jerrycan.webp" alt={t.still_alt} caption={t.still} hint={t.hint} />
+        <HeroStage alt={t.still_alt} caption={t.still} hint={t.hint} />
       </section>
 
       <DealerBand lang={lang} title={t.dealers} body={t.dealersBody} live={t.live} />

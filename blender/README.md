@@ -19,7 +19,7 @@ node blender/posters.mjs                     # renders -> public/posters and pub
 | `public/models/labels/*.webp` | label textures the site swaps at runtime (Viva Lite GEM and Wealthy on the 15 kg tin) |
 | `src/content/stories/cottonseed.json` | the five story beats (camera and object states). The site and the poster renders both read this, so they match. |
 | `public/posters/cottonseed/beat-N-{portrait,landscape}.webp` | static posters: first paint, and the fallback when 3D is off |
-| `public/images/hero-jerrycan.webp` | home page hero (transparent) |
+| `public/images/hero-packs-{560,900}.webp` | home hero stills: captures of the live 3D hero (this GLB), made by `scripts/capture-hero-poster.mjs` |
 | `blender/renders/` | inspection renders and poster masters (git-ignored; rebuild with the script) |
 
 ## Reused base meshes
