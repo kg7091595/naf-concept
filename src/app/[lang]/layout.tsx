@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
+import { Interactions } from "@/components/Interactions";
 import { JsonLd } from "@/components/JsonLd";
 import { ConceptBanner, SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { company } from "@/content/company";
@@ -32,7 +33,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   };
 }
 
-export const viewport: Viewport = { themeColor: "#ECC22B", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#071C1A", width: "device-width", initialScale: 1 };
 
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
@@ -57,6 +58,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <main id="main">{children}</main>
         <SiteFooter lang={lang} />
         <JsonLd data={org} />
+        <Interactions />
       </body>
     </html>
   );

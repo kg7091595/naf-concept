@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { HeroStage } from "@/components/hero/HeroStage";
 import { Placeholder } from "@/components/Placeholder";
 import { ProductList } from "@/components/ProductList";
 import { RateTicker } from "@/components/rates/RateTicker";
@@ -12,7 +12,12 @@ import { SAMPLE_NOTE } from "@/content/rates";
 
 const copy = {
   en: {
-    title: "From Village Chang to your kadhai.",
+    title1: "From Village Chang",
+    title2: "to your kadhai.",
+    explore: "Explore the oils",
+    brandsLabel: "Our brands",
+    hint: "Drag a pack to spin it. Tap it to scatter.",
+    live: "Today's rates",
     lede: "Edible oils and vanaspati, made and packed in Bhiwani, Haryana.",
     still: "3D render with a concept label.",
     still_alt: "Viva Lite GEM refined cottonseed oil, 5 litre jerry can, beside two cotton bolls",
@@ -26,7 +31,12 @@ const copy = {
     plantBody: "National Agro Foods makes and packs edible oil on the Meham–Bhiwani road, in Bhiwani district, Haryana.",
   },
   hi: {
-    title: "गाँव चांग से आपकी कड़ाही तक।",
+    title1: "गाँव चांग से",
+    title2: "आपकी कड़ाही तक।",
+    explore: "हमारे तेल देखें",
+    brandsLabel: "हमारे ब्रांड",
+    hint: "पैक को घुमाने के लिए खींचें। बिखेरने के लिए टैप करें।",
+    live: "आज के भाव",
     lede: "खाद्य तेल और वनस्पति, भिवानी, हरियाणा में बने और पैक किए गए।",
     still: "कॉन्सेप्ट लेबल वाला 3D रेंडर।",
     still_alt: "Viva Lite GEM रिफाइंड बिनौला तेल, 5 लीटर जैरी कैन, दो कपास के डोडों के साथ",
@@ -62,24 +72,30 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   return (
     <>
       <section className="hero" aria-labelledby="hero-title">
-        <div>
-          <h1 id="hero-title">{t.title}</h1>
+        <div className="hero-copy">
+          <h1 id="hero-title">
+            {t.title1} <span className="sun">{t.title2}</span>
+          </h1>
           <p className="lede">{t.lede}</p>
-          <p className="brands-line">
-            <span>Viva Lite</span>
-            <span>Wealthy</span>
-            <span lang="hi">उपहार</span>
-            <span>Rass</span>
-          </p>
+          <div className="actions">
+            <Link className="btn btn-solid" href={`/${lang}/dealers/rates`}>
+              {ui.seeRates[lang]}
+            </Link>
+            <Link className="btn btn-line" href={`/${lang}/products`}>
+              {t.explore}
+            </Link>
+          </div>
+          <ul className="brands-line" aria-label={t.brandsLabel}>
+            <li>Viva Lite</li>
+            <li>Wealthy</li>
+            <li lang="hi">उपहार</li>
+            <li>Rass</li>
+          </ul>
         </div>
-        <figure className="hero-still" style={{ marginBlockEnd: 0 }}>
-          <Image src="/images/hero-jerrycan.webp" alt={t.still_alt} width={720} height={543} preload fetchPriority="high" loading="eager" unoptimized />
-          <figcaption>{t.still}</figcaption>
-        </figure>
-        <div className="stalks" aria-hidden="true" />
+        <HeroStage poster="/images/hero-jerrycan.webp" alt={t.still_alt} caption={t.still} hint={t.hint} />
       </section>
 
-      <DealerBand lang={lang} title={t.dealers} body={t.dealersBody} />
+      <DealerBand lang={lang} title={t.dealers} body={t.dealersBody} live={t.live} />
 
       <section className="section" aria-labelledby="products-title">
         <div className="section-head">
@@ -92,19 +108,19 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <section className="strip" aria-labelledby="tanker-title">
         <div>
           <h2 id="tanker-title">{t.tanker}</h2>
-          <p style={{ marginTop: ".5rem" }}>{t.tankerBody}</p>
-          <p style={{ marginTop: ".5rem" }}>
+          <p style={{ marginTop: ".6rem" }}>{t.tankerBody}</p>
+          <p style={{ marginTop: ".6rem" }}>
             <Placeholder k="bulk" lang={lang} />
           </p>
         </div>
         <div className="actions">
-          <Link className="btn" href={`/${lang}/dealers#bulk`} style={{ background: "#fff", color: "var(--stalk)", borderColor: "#fff" }}>
+          <Link className="btn btn-plain" href={`/${lang}/dealers#bulk`}>
             {ui.bulkPrice[lang]}
           </Link>
         </div>
       </section>
 
-      <section className="section" aria-labelledby="plant-title">
+      <section className="section alt" aria-labelledby="plant-title">
         <div className="section-head">
           <h2 id="plant-title">{t.plant}</h2>
           <p>{t.plantBody}</p>
@@ -120,17 +136,19 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <Placeholder k="iso" lang={lang} />
           </li>
         </ul>
-        <p style={{ marginTop: "1.25rem" }}>
-          <Link href={`/${lang}/about`}>{lang === "hi" ? "हमारे बारे में और पढ़ें" : "More about the company"}</Link>
-        </p>
+        <div className="actions" style={{ marginTop: "1.75rem" }}>
+          <Link className="btn btn-line" href={`/${lang}/about`}>
+            {lang === "hi" ? "हमारे बारे में और पढ़ें" : "More about the company"}
+          </Link>
+        </div>
       </section>
     </>
   );
 }
 
-function DealerBand({ lang, title, body }: { lang: Locale; title: string; body: string }) {
+function DealerBand({ lang, title, body, live }: { lang: Locale; title: string; body: string; live: string }) {
   return (
-    <section className="dealers-band on-dark" aria-labelledby="dealer-title">
+    <section className="dealers-band" aria-labelledby="dealer-title">
       <div>
         <h2 id="dealer-title">{title}</h2>
         <p>{body}</p>
@@ -143,11 +161,13 @@ function DealerBand({ lang, title, body }: { lang: Locale; title: string; body: 
           </Link>
         </div>
       </div>
-      <div>
+      <div className="rate-card spot">
+        <div className="rate-card-head">
+          <b>{live}</b>
+          <span>{lang === "hi" ? "15 किलो / 15 लीटर टिन" : "15 kg / 15 L tins"}</span>
+        </div>
         <RateTicker lang={lang} ids={["vl-cs-15kg", "we-cs-15kg", "up-sy-15l"]} />
-        <p className="note" style={{ marginTop: ".9rem" }}>
-          {SAMPLE_NOTE[lang]}
-        </p>
+        <p className="note">{SAMPLE_NOTE[lang]}</p>
       </div>
     </section>
   );
