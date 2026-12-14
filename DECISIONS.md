@@ -13,7 +13,7 @@ Answers to the Phase 1 questions, 13 Dec 2026.
 | 7 | WhatsApp | **No real number.** Everything is shown on an in-page phone mock-up; nothing is sent. |
 | 8 | Hosting | Deployed on Vercel at https://naf-concept.vercel.app (15 Dec 2026), linked to the GitHub repo so every push to `main` redeploys. Open to anyone with the link: Kartik removed the passcode gate and Vercel sign-in protection. Still `noindex` (meta tag, `X-Robots-Tag` header and `robots.txt`) and still carries the concept banner. |
 | 9 | Before and after | Our call: Internet Archive captures of the old sites, each labelled with its capture date, plus today's "can't connect" screen. |
-| 10 | Vercel project and repo | Vercel project `naf-concept` in the Hackstreet Boys team. Kartik asked (15 Dec 2026) for the GitHub repo to be public under the MIT licence; the licence covers the code only (see LICENSE). |
+| 10 | Vercel project and repo | Vercel project `naf-concept` in the Hackstreet Boys team. Kartik asked (15 Dec 2026) for the GitHub repo to be public under the MIT licence; the licence covers the code only (see LICENSE and NOTICE). |
 
 ## Dealer Rate Board: concept spec
 

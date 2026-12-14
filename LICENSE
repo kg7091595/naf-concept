@@ -19,20 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
--------------------------------------------------------------------------------
-
-What this licence does not cover
-
-This repository is a concept proposal for National Agro Foods. It is not the
-official website of National Agro Foods and is not approved by them. The MIT
-licence above covers the source code, scripts and original 3D models written
-for this project only. It does not cover, and grants no rights in:
-
-- the names, logos, trademarks and brand marks of National Agro Foods and its
-  brands (Viva Lite, Wealthy, Uphaar, Rass), including the logo files in
-  public/brand/ and design/assets/, and the brand names on the concept labels;
-- images and text captured from third-party websites for research, in
-  research/ (each belongs to its owner; see research/sources.md);
-- the fonts in src/assets/fonts/ (Anek, Eczar and Mukta), which are licensed
-  under the SIL Open Font License 1.1; see the OFL-*.txt files beside them.
