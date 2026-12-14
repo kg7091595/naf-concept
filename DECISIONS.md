@@ -11,9 +11,9 @@ Answers to the Phase 1 questions, 13 Dec 2026.
 | 5 | Logos and artwork | **None supplied.** Use the archived NAF logo raster small in the header, marked as the old file. 3D packs carry new concept labels marked "Concept label": brand and product name only; no claims, licence numbers or nutrition table. No redrawn logos. |
 | 6 | Language | **Full English / Hindi switch** on every page. Hindi is drafted by us and marked for native review (CN-52). |
 | 7 | WhatsApp | **No real number.** Everything is shown on an in-page phone mock-up; nothing is sent. |
-| 8 | Hosting | **No Vercel deployment by us.** Kartik deploys manually. The code still ships with a passcode gate and `noindex` (meta tag, `X-Robots-Tag` header and `robots.txt`), so it is protected however it is deployed. We preview locally. |
+| 8 | Hosting | Deployed on Vercel at https://naf-concept.vercel.app (15 Dec 2026), linked to the GitHub repo so every push to `main` redeploys. Open to anyone with the link: Kartik removed the passcode gate and Vercel sign-in protection. Still `noindex` (meta tag, `X-Robots-Tag` header and `robots.txt`) and still carries the concept banner. |
 | 9 | Before and after | Our call: Internet Archive captures of the old sites, each labelled with its capture date, plus today's "can't connect" screen. |
-| 10 | Vercel project | Kartik handles it. A private GitHub repo is still used for commits, as the brief requires. |
+| 10 | Vercel project and repo | Vercel project `naf-concept` in the Hackstreet Boys team. Kartik asked (15 Dec 2026) for the GitHub repo to be public under the MIT licence; the licence covers the code only (see LICENSE). |
 
 ## Dealer Rate Board: concept spec
 

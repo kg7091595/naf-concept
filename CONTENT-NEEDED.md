@@ -74,5 +74,4 @@ Every item here appears on the concept site as a clearly marked placeholder unti
 | P-01 | Agency and pitcher, for the banner and the proposal | **Divora**; pitched by **Divyansh Khattar**. Built by Kartik, who does not appear in the pitch. Banner: "Concept proposal by Divora. Not the official website of National Agro Foods." |
 | P-02 | Pitch date | none fixed. The proposal timeline uses weeks from the start date, not calendar dates. |
 | P-03 | Screenshots of the old sites, if you have any of your own | open |
-| P-04 | Concept passcode, to give the client | set in `.env.local` locally and as `CONCEPT_PASSCODE` in the host's environment settings; never in the repo. Choose a new one before sharing the preview. |
 | P-05 | `SITE_URL` for the deployment | needed so link previews (Open Graph images) point at the right host; see `.env.example` |

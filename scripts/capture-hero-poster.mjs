@@ -4,20 +4,14 @@
 //   npm run dev            (in another terminal)
 //   node scripts/capture-hero-poster.mjs [http://localhost:3000]
 //
-// Uses your installed Chrome (set CHROME_PATH if it lives elsewhere). Reads the concept
-// passcode from .env.local to pass the gate; never prints it.
+// Uses your installed Chrome (set CHROME_PATH if it lives elsewhere).
 import puppeteer from "puppeteer-core";
 import sharp from "sharp";
-import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const BASE = process.argv[2] ?? "http://localhost:3000";
-const pass = readFileSync(join(root, ".env.local"), "utf8").match(/^CONCEPT_PASSCODE=(.*)$/m)?.[1]?.trim();
-if (!pass) throw new Error("CONCEPT_PASSCODE missing from .env.local");
-const token = createHash("sha256").update("naf-concept-v1|" + pass).digest("hex");
 
 // Phone and desktop framings differ slightly (HeroScene adds margin under 600 px wide).
 const shots = [
@@ -33,7 +27,6 @@ const browser = await puppeteer.launch({
 try {
   for (const s of shots) {
     const page = await browser.newPage();
-    await page.setCookie({ name: "naf_concept_access", value: token, domain: new URL(BASE).hostname, path: "/" });
     await page.setViewport({ ...s.viewport, deviceScaleFactor: 2 });
     await page.goto(BASE + "/en", { waitUntil: "networkidle0" });
     await page.mouse.move(10, 10); // first sign of intent: the hero loads its 3D
