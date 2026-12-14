@@ -24,10 +24,9 @@ export const anekDeva = localFont({
 
 // Eczar is used only for the big Hindi product words, so only its Devanagari files ship.
 export const eczarDeva = localFont({
-  src: [
-    { path: "../assets/fonts/eczar-devanagari-700-normal.woff2", weight: "700" },
-    { path: "../assets/fonts/eczar-devanagari-800-normal.woff2", weight: "800" },
-  ],
+  // Cut down to the letters of the five product words (9 KB instead of 46 KB).
+  // Adding a product word? Re-run scripts/subset-eczar.sh.
+  src: [{ path: "../assets/fonts/eczar-devanagari-800-words.woff2", weight: "800" }],
   variable: "--font-eczar-d",
   display: "swap",
   preload: false,
