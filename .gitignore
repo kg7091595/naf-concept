@@ -55,3 +55,7 @@ next-env.d.ts
 
 # Python bytecode from the Blender scripts
 __pycache__/
+
+# local backups and research images kept out of the public repo
+/.backup/
+/research/archive-captures/
