@@ -84,7 +84,7 @@ export const products: Product[] = [
       en: "From the old soyabean page (2022). Is Viva Lite Health still sold? (CN-22)",
       hi: "पुराने सोयाबीन पेज (2022) से। क्या Viva Lite Health अभी भी बिकता है? (CN-22)",
     },
-    status: "next",
+    status: "story",
     world: { stage: "#C9B07A", ink: "#2C2A14", accent: "#6F8A3A" },
     open: [{ id: "CN-22", label: { en: "Current brands and packs", hi: "वर्तमान ब्रांड और पैक" } }],
   },
@@ -100,8 +100,9 @@ export const products: Product[] = [
     },
     packs: [],
     packsSource: { en: "No pack details found (CN-25).", hi: "पैक की कोई जानकारी नहीं मिली (CN-25)।" },
-    status: "next",
-    world: { stage: "#ECC22B", ink: "#1B1A12", accent: "#3A2A12" },
+    status: "story",
+    // a mustard field at dusk: leaf green with the flower yellow
+    world: { stage: "#1F2A12", ink: "#F4EFD8", accent: "#ECC22B" },
     open: [{ id: "CN-25", label: { en: "Still made? Kachi ghani or expeller? Brand and packs", hi: "क्या अभी बनता है? कच्ची घानी या एक्सपेलर? ब्रांड और पैक" } }],
   },
   {
@@ -116,8 +117,9 @@ export const products: Product[] = [
     },
     packs: [],
     packsSource: { en: "No brand or pack details found (CN-23).", hi: "ब्रांड या पैक की कोई जानकारी नहीं मिली (CN-23)।" },
-    status: "next",
-    world: { stage: "#D9792B", ink: "#241307", accent: "#3D5A2A" },
+    status: "story",
+    // deep red-brown, so the orange palm fruit stands out
+    world: { stage: "#3A1512", ink: "#F7E6D4", accent: "#F08A2C" },
     open: [{ id: "CN-23", label: { en: "Brands, packs and uses", hi: "ब्रांड, पैक और उपयोग" } }],
   },
   {
@@ -137,8 +139,9 @@ export const products: Product[] = [
       en: "From the client's notes; no stored vanaspati page was found (CN-24).",
       hi: "क्लाइंट के नोट्स से; वनस्पति का कोई पुराना पेज नहीं मिला (CN-24)।",
     },
-    status: "next",
-    world: { stage: "#EFE8D2", ink: "#1E3A22", accent: "#2F6B3A" },
+    status: "story",
+    // sage green: वनस्पति means plants, and Rass's mark is green
+    world: { stage: "#B7C59C", ink: "#1E3A22", accent: "#2F6B3A" },
     open: [{ id: "CN-24", label: { en: "Brands, packs, how it is made, latest trans-fat test", hi: "ब्रांड, पैक, कैसे बनता है, ताज़ा ट्रांस-फैट टेस्ट" } }],
   },
 ];

@@ -1,6 +1,6 @@
 /**
  * Story maths shared by the 3D scene. The Blender poster renders use the same rules
- * (blender/build_cottonseed.py, camera_for), so a poster and the live scene match.
+ * (blender/build_cottonseed.py, camera_for), so a poster and the live scene match. All five products use it.
  */
 export type Vec3 = [number, number, number];
 export type ObjState = { p: Vec3; ry: number; s: number };
@@ -9,10 +9,17 @@ export type Beat = { id: string; camera: CamState; objects: Record<string, ObjSt
 export type Story = {
   product: string;
   stage: string;
+  /** Light level: 1 for dark stages; light stages take less (the Blender posters use the same number). */
+  exposure: number;
   model: string;
+  /** Label material name -> brand id -> texture. A brand without an entry shows the model's own label. */
   labels: Record<string, Record<string, string>>;
-  bolls: number[][];
-  seeds: number[][];
+  /** GLB nodes posed one by one in each beat. */
+  packs: string[];
+  /** Groups of copies of one node at fixed spots, [x, y, z, ry, s]: cotton bolls, soya pods, a mustard field. */
+  clusters: Record<string, { node: string; spots: number[][]; scale: number; tilt: number }>;
+  /** Small things that swirl around the centre, [x, y, z, r]: seeds, beans, palm fruit. */
+  swirls: Record<string, { node: string; spots: number[][]; scale: number }>;
   beats: Beat[];
 };
 

@@ -43,6 +43,10 @@ export const needed = {
   packSizes: { id: "CN-44", label: { en: "Real pack sizes, caps and seals", hi: "पैक के असली नाप, ढक्कन और सील" } },
   motto: { id: "CN-50", label: { en: "Approved motto, vision and mission text", hi: "मंज़ूर किया हुआ मोटो, विज़न और मिशन" } },
   recipes: { id: "CN-51", label: { en: "Recipes they own, or approval for new ones", hi: "उनकी अपनी रेसिपी, या नई रेसिपी की मंज़ूरी" } },
+  soyaPacks: { id: "CN-22", label: { en: "Soyabean: current brands and packs", hi: "सोयाबीन: वर्तमान ब्रांड और पैक" } },
+  palmPacks: { id: "CN-23", label: { en: "Palmolein: brand, packs and uses", hi: "पामोलीन: ब्रांड, पैक और उपयोग" } },
+  vanaspatiPacks: { id: "CN-24", label: { en: "Vanaspati: brands, packs, how it is made", hi: "वनस्पति: ब्रांड, पैक, कैसे बनता है" } },
+  mustardPacks: { id: "CN-25", label: { en: "Mustard oil: still made? Brand and packs", hi: "सरसों तेल: क्या अभी बनता है? ब्रांड और पैक" } },
   cookingUse: { id: "CN-55", label: { en: "Approved cooking uses for each oil", hi: "हर तेल के मंज़ूर किए गए खाना पकाने के उपयोग" } },
 } as const;
 

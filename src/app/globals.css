@@ -491,7 +491,6 @@ body > .gate { min-height: calc(100svh - 2.5rem); }
 .pack-table tbody tr:hover { background: rgba(31, 122, 109, 0.06); }
 .pack-table .size { font-weight: 750; font-size: 1.3rem; white-space: nowrap; letter-spacing: -0.02em; }
 .next-products { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.25rem; }
-.story-later { border: 1.5px dashed currentColor; border-radius: var(--r-md); padding: 1.1rem 1.25rem; max-width: 36rem; margin-top: 1.5rem; }
 
 /* ---------- Dealer pages ---------- */
 .steps { list-style: none; counter-reset: step; margin: 2rem 0 0; padding: 0; display: grid; gap: 1rem; max-width: 70rem; }

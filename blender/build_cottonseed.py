@@ -647,12 +647,15 @@ def write_story():
     data = {
         "product": "cottonseed-oil",
         "stage": STAGE,
+        "exposure": 1,
         "model": "/models/cottonseed.glb",
         "labels": {
             "Label_Tin15kg": {"vivalite": "/models/labels/vivalite-gem_tin-15kg.webp", "wealthy": "/models/labels/wealthy_tin-15kg.webp"},
         },
-        "bolls": boll_spots(),
-        "seeds": seed_ring(),
+        # same shape as blender/build_story.py writes for the other products
+        "packs": ["Tin15kg", "Tin15L", "Jerry5L", "Pouch1L", "Kadhai"],
+        "clusters": {"Bolls": {"node": "Boll", "spots": boll_spots(), "scale": 1.6, "tilt": 0.25}},
+        "swirls": {"Seeds": {"node": "Seed", "spots": seed_ring(), "scale": 1.8}},
         "beats": full_states(),
     }
     with open(STORY_JSON, "w") as fh:
@@ -818,8 +821,8 @@ def main():
         )
         print("EXPORTED", GLB, os.path.getsize(GLB))
 
-    bolls = instances(boll, story["bolls"], "BollI", "boll")
-    seeds = instances(seed, story["seeds"], "SeedI", "seed")
+    bolls = instances(boll, story["clusters"]["Bolls"]["spots"], "BollI", "boll")
+    seeds = instances(seed, story["swirls"]["Seeds"]["spots"], "SeedI", "seed")
     boll.hide_render = True
     seed.hide_render = True
 
@@ -885,4 +888,6 @@ def main():
     print("SAVED", BLEND)
 
 
-main()
+# blender/build_story.py imports this file for its helpers and base packs.
+if __name__ == "__main__":
+    main()

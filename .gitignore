@@ -52,3 +52,6 @@ next-env.d.ts
 
 # blender renders (posters are converted into public/)
 /blender/renders/
+
+# Python bytecode from the Blender scripts
+__pycache__/
