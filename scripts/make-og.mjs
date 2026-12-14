@@ -71,16 +71,16 @@ async function card({ name, lang, bg, ink, kicker, title, sub, art }) {
   y += k.h + 22;
   const t = lang === "hi" ? await mukta(title, "bold", 76, ink, textW, -26) : await eczar(title, art ? 84 : 92, ink, textW);
   layers.push({ input: t.data, left: PAD, top: y });
-  y += t.h + 14;
+  y += t.h + (lang === "hi" ? 34 : 14); // Devanagari lines are set tight, so give the subtitle more air
   if (sub) {
     const s = await mukta(sub, "semi", 30, ink, Math.min(textW, 600));
     layers.push({ input: s.data, left: PAD, top: Math.min(y, H - BAND - s.h - 30) });
   }
   // concept band, always in English; Hindi pages add the Hindi line
-  layers.push({ input: { create: { width: W, height: BAND, channels: 4, background: "#1F3320" } }, left: 0, top: H - BAND });
-  const c1 = await mukta(CONCEPT_EN, "semi", lang === "hi" ? 20 : 24, "#E6EDE2", W - PAD * 2);
+  layers.push({ input: { create: { width: W, height: BAND, channels: 4, background: "#0C2B28" } }, left: 0, top: H - BAND });
+  const c1 = await mukta(CONCEPT_EN, "semi", lang === "hi" ? 20 : 24, "#EAF2EF", W - PAD * 2);
   if (lang === "hi") {
-    const c2 = await mukta(CONCEPT_HI, "semi", 20, "#B9C6B0", W - PAD * 2);
+    const c2 = await mukta(CONCEPT_HI, "semi", 20, "#A9C2BB", W - PAD * 2);
     layers.push({ input: c1.data, left: PAD, top: H - BAND + 10 }, { input: c2.data, left: PAD, top: H - BAND + 12 + c1.h });
   } else {
     layers.push({ input: c1.data, left: PAD, top: H - BAND + Math.round((BAND - c1.h) / 2) });
@@ -120,14 +120,15 @@ const posterArt = (file) => async () => {
   return [{ input: soft, left: W - cropW, top: 0 }];
 };
 
-const site = { bg: "#ECC22B", ink: "#1F3320" };
+// "Kohl & Saffron": night base, saffron and marigold accents (same tokens as globals.css)
+const site = { bg: "#071C1A", ink: "#EAF2EF" };
 const pages = [
   { name: "home", en: ["From Village Chang to your kadhai.", "Edible oils and vanaspati, made and packed in Bhiwani, Haryana."], hi: ["गाँव चांग से आपकी कड़ाही तक।", "भिवानी, हरियाणा में बने और पैक किए गए खाद्य तेल और वनस्पति।"], art: heroArt },
-  { name: "products", en: ["What we make", "Four oils and vanaspati, under four brands."], hi: ["हम क्या बनाते हैं", "चार तेल और वनस्पति, चार ब्रांड के नाम से।"], art: wordArt("तेल", "#B8731A") },
-  { name: "dealers", en: ["Today's rates for dealers", "Check the rate, then order from your phone."], hi: ["डीलरों के लिए आज के भाव", "भाव देखें, फिर फ़ोन से ऑर्डर करें।"], art: wordArt("भाव", "#1F3320"), bg: "#1F3320", ink: "#ECC22B" },
-  { name: "about", en: ["About National Agro Foods", "Village Chang, Bhiwani, Haryana."], hi: ["नेशनल एग्रो फ़ूड्स के बारे में", "गाँव चांग, भिवानी, हरियाणा।"], art: wordArt("चांग", "#B8731A") },
+  { name: "products", en: ["What we make", "Four oils and vanaspati, under four brands."], hi: ["हम क्या बनाते हैं", "चार तेल और वनस्पति, चार ब्रांड के नाम से।"], art: wordArt("तेल", "#F59A2F") },
+  { name: "dealers", en: ["Today's rates for dealers", "Check the rate, then order from your phone."], hi: ["डीलरों के लिए आज के भाव", "भाव देखें, फिर फ़ोन से ऑर्डर करें।"], bg: "#F59A2F", ink: "#071C1A" },
+  { name: "about", en: ["About National Agro Foods", "Village Chang, Bhiwani, Haryana."], hi: ["नेशनल एग्रो फ़ूड्स के बारे में", "गाँव चांग, भिवानी, हरियाणा।"], art: wordArt("चांग", "#F7C948") },
   { name: "quality", en: ["Quality", "What is on our packs, and the documents behind it."], hi: ["गुणवत्ता", "पैक पर क्या लिखा है, और उसके दस्तावेज़।"] },
-  { name: "kitchen", en: ["Kitchen", "Which oil to reach for."], hi: ["रसोई", "किस काम के लिए कौन सा तेल।"], art: wordArt("कड़ाही", "#B8731A") },
+  { name: "kitchen", en: ["Kitchen", "Which oil to reach for."], hi: ["रसोई", "किस काम के लिए कौन सा तेल।"], art: wordArt("कड़ाही", "#F59A2F") },
   { name: "contact", en: ["Contact", "Village Chang, Bhiwani, Haryana."], hi: ["संपर्क", "गाँव चांग, भिवानी, हरियाणा।"] },
 ];
 
@@ -136,7 +137,7 @@ for (const p of pages) {
     const [title, sub] = p[lang];
     const bg = p.bg ?? site.bg;
     const ink = p.ink ?? site.ink;
-    const art = p.name === "dealers" ? wordArt("भाव", "#ECC22B") : p.art;
+    const art = p.name === "dealers" ? wordArt("भाव", "#071C1A") : p.art;
     await card({ name: p.name, lang, bg, ink, kicker: lang === "hi" ? "नेशनल एग्रो फ़ूड्स" : "National Agro Foods", title, sub, art });
   }
 }
