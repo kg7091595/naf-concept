@@ -19,6 +19,8 @@
     "three": "^0.187.0"
   },
   "devDependencies": {
+    "@expo-google-fonts/anek-devanagari": "^0.4.1",
+    "@expo-google-fonts/anek-latin": "^0.4.2",
     "@expo-google-fonts/eczar": "^0.4.1",
     "@expo-google-fonts/mukta": "^0.4.1",
     "@fontsource-variable/anek-devanagari": "^5.3.1",
@@ -31,7 +33,9 @@
     "@types/three": "^0.187.0",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
+    "harfbuzzjs": "^1.6.4",
     "opentype.js": "^2.0.2",
+    "puppeteer-core": "^26.1.0",
     "typescript": "^5"
   }
 }

@@ -2,13 +2,15 @@
 // Run from the repo root:  node scripts/make-og.mjs
 //
 // Not done with next/og: its renderer does not shape Devanagari, so Hindi would break.
-// Here Pango/HarfBuzz (inside sharp) shapes Mukta, and Eczar is drawn as outlines.
-// Every image carries the concept line, so a shared link can't pass as the official site.
+// Nor with sharp's own text renderer: on macOS it uses system fonts and ignores font files.
+// Here HarfBuzz (WebAssembly, the shaping engine browsers use) shapes the text and the glyphs
+// are drawn as SVG outlines, so the result is the same on any machine: Anek for text (Anek
+// Latin on English cards, Anek Devanagari on Hindi ones, as on the site), Eczar for the big
+// Hindi words. Every image carries the concept line, so a shared link can't pass as the
+// official site.
 
-process.env.FONTCONFIG_FILE ??= new URL("../blender/labels/fonts.conf", import.meta.url).pathname;
-const { default: sharp } = await import("sharp");
-const opentypeMod = await import("opentype.js");
-const opentype = opentypeMod.parse ? opentypeMod : opentypeMod.default;
+import * as hb from "harfbuzzjs";
+import sharp from "sharp";
 import { mkdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -22,65 +24,107 @@ const H = 630;
 const PAD = 72;
 const BAND = 78;
 
-const F = (p) => join(root, "node_modules", "@expo-google-fonts", p);
-const ECZAR = opentype.parse(readFileSync(F("eczar/800ExtraBold/Eczar_800ExtraBold.ttf")).buffer);
-const MUKTA = { semi: { file: F("mukta/600SemiBold/Mukta_600SemiBold.ttf"), family: "Mukta Semi-Bold" }, bold: { file: F("mukta/700Bold/Mukta_700Bold.ttf"), family: "Mukta Bold" } };
-const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const load = (p) => {
+  const b = readFileSync(join(root, "node_modules", "@expo-google-fonts", p));
+  const face = new hb.Face(new hb.Blob(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength)));
+  const font = new hb.Font(face);
+  const ext = font.hExtents();
+  return { face, font, upem: face.upem, asc: ext.ascender, desc: -ext.descender };
+};
+const FONTS = {
+  en: { semi: load("anek-latin/600SemiBold/AnekLatin_600SemiBold.ttf"), bold: load("anek-latin/800ExtraBold/AnekLatin_800ExtraBold.ttf") },
+  hi: { semi: load("anek-devanagari/600SemiBold/AnekDevanagari_600SemiBold.ttf"), bold: load("anek-devanagari/800ExtraBold/AnekDevanagari_800ExtraBold.ttf") },
+  word: load("eczar/800ExtraBold/Eczar_800ExtraBold.ttf"),
+};
 
-/** English display type: Eczar outlines, wrapped to maxW. */
-async function eczar(str, size, color, maxW) {
-  const words = str.split(" ");
+/** Shape one line; returns its glyphs and width in pixels at `size`. */
+function shape(f, str, size, tracking) {
+  const buf = new hb.Buffer();
+  buf.addText(str);
+  buf.guessSegmentProperties();
+  hb.shape(f.font, buf);
+  const s = size / f.upem;
+  const infos = buf.getGlyphInfos();
+  const pos = buf.getGlyphPositions();
+  const track = tracking * size;
+  let x = 0;
+  const glyphs = infos.map((g, i) => {
+    const p = pos[i];
+    const out = { gid: g.codepoint, x: x + p.xOffset * s, y: -p.yOffset * s };
+    x += p.xAdvance * s + (i < infos.length - 1 ? track : 0);
+    return out;
+  });
+  buf.destroy?.();
+  return { glyphs, w: x };
+}
+
+/**
+ * Text as outlines, word-wrapped to maxW. `leading` is the line distance in em,
+ * `tracking` the letter spacing in em (negative = tighter).
+ */
+async function text(str, f, size, color, maxW, { leading = 1.2, tracking = 0 } = {}) {
   const lines = [];
   let line = "";
-  for (const w of words) {
-    const test = line ? `${line} ${w}` : w;
-    if (ECZAR.getAdvanceWidth(test, size) > maxW && line) {
+  for (const word of str.split(" ")) {
+    const test = line ? `${line} ${word}` : word;
+    if (line && shape(f, test, size, tracking).w > maxW) {
       lines.push(line);
-      line = w;
+      line = word;
     } else line = test;
   }
   lines.push(line);
-  const lh = size * 1.0;
-  const h = Math.ceil(lh * lines.length + size * 0.3);
-  const paths = lines.map((l, i) => ECZAR.getPath(l, 0, size * 0.82 + i * lh, size, { kerning: true }).toPathData(2));
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${maxW}" height="${h}">${paths.map((d) => `<path d="${d}" fill="${color}"/>`).join("")}</svg>`;
-  return { data: await sharp(Buffer.from(svg)).png().toBuffer(), h };
+  const s = size / f.upem;
+  const asc = f.asc * s;
+  const desc = f.desc * s;
+  const lh = leading * size;
+  const shaped = lines.map((l) => shape(f, l, size, tracking));
+  const w = Math.ceil(Math.max(...shaped.map((l) => l.w)) + 4);
+  const h = Math.ceil(asc + lh * (lines.length - 1) + desc);
+  const paths = shaped.flatMap((l, i) =>
+    l.glyphs.map((g) => {
+      const d = f.font.glyphToPath(g.gid);
+      return d ? `<path transform="translate(${(g.x + 2).toFixed(2)} ${(asc + i * lh + g.y).toFixed(2)}) scale(${s.toFixed(5)} ${(-s).toFixed(5)})" d="${d}"/>` : "";
+    }),
+  );
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><g fill="${color}">${paths.join("")}</g></svg>`;
+  return { data: await sharp(Buffer.from(svg)).png().toBuffer(), h, w };
 }
 
-/** Text through Pango (Mukta, Latin or Devanagari), wrapped to maxW. */
-async function mukta(str, weight, size, color, maxW, spacing = 0) {
-  const f = MUKTA[weight];
-  const { data, info } = await sharp({
-    text: { text: `<span foreground="${color}">${esc(str)}</span>`, font: `${f.family} ${size}`, fontfile: f.file, rgba: true, dpi: 72, width: maxW, spacing, wrap: "word" },
-  })
-    .png()
-    .toBuffer({ resolveWithObject: true });
-  return { data, h: info.height, w: info.width };
-}
+/** WCAG contrast of two #rrggbb colours, to keep accent words readable (3:1, as on the site). */
+const lum = (hex) => {
+  const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+};
+const contrast = (a, b) => (Math.max(lum(a), lum(b)) + 0.05) / (Math.min(lum(a), lum(b)) + 0.05);
+const readable = (accent, bg, ink) => (contrast(accent, bg) >= 3 ? accent : ink);
 
 const CONCEPT_EN = "Concept proposal by Divora. Not the official website of National Agro Foods.";
 const CONCEPT_HI = "Divora का कॉन्सेप्ट प्रस्ताव। यह National Agro Foods की आधिकारिक वेबसाइट नहीं है।";
 
 async function card({ name, lang, bg, ink, kicker, title, sub, art }) {
   const layers = [];
-  const textW = art ? 640 : W - PAD * 2;
+  const textW = art ? 560 : W - PAD * 2; // artwork sits right of x = 660
   if (art) layers.push(...(await art()));
   let y = 60;
-  const k = await mukta(kicker, "bold", 30, ink, textW);
+  const f = FONTS[lang];
+  const k = await text(kicker, f.semi, 30, ink, textW);
   layers.push({ input: k.data, left: PAD, top: y });
-  y += k.h + 22;
-  const t = lang === "hi" ? await mukta(title, "bold", 76, ink, textW, -26) : await eczar(title, art ? 84 : 92, ink, textW);
+  y += k.h + 18;
+  const t =
+    lang === "hi"
+      ? await text(title, f.bold, 72, ink, textW, { leading: 1.2 })
+      : await text(title, f.bold, art ? 84 : 92, ink, textW, { leading: 0.98, tracking: -0.03 });
   layers.push({ input: t.data, left: PAD, top: y });
-  y += t.h + (lang === "hi" ? 34 : 14); // Devanagari lines are set tight, so give the subtitle more air
+  y += t.h + 18;
   if (sub) {
-    const s = await mukta(sub, "semi", 30, ink, Math.min(textW, 600));
+    const s = await text(sub, f.semi, 30, ink, Math.min(textW, 600));
     layers.push({ input: s.data, left: PAD, top: Math.min(y, H - BAND - s.h - 30) });
   }
   // concept band, always in English; Hindi pages add the Hindi line
   layers.push({ input: { create: { width: W, height: BAND, channels: 4, background: "#0C2B28" } }, left: 0, top: H - BAND });
-  const c1 = await mukta(CONCEPT_EN, "semi", lang === "hi" ? 20 : 24, "#EAF2EF", W - PAD * 2);
+  const c1 = await text(CONCEPT_EN, FONTS.en.semi, lang === "hi" ? 20 : 24, "#EAF2EF", W - PAD * 2);
   if (lang === "hi") {
-    const c2 = await mukta(CONCEPT_HI, "semi", 20, "#A9C2BB", W - PAD * 2);
+    const c2 = await text(CONCEPT_HI, FONTS.hi.semi, 20, "#A9C2BB", W - PAD * 2);
     layers.push({ input: c1.data, left: PAD, top: H - BAND + 10 }, { input: c2.data, left: PAD, top: H - BAND + 12 + c1.h });
   } else {
     layers.push({ input: c1.data, left: PAD, top: H - BAND + Math.round((BAND - c1.h) / 2) });
@@ -92,16 +136,16 @@ async function card({ name, lang, bg, ink, kicker, title, sub, art }) {
   console.log("og", `${name}-${lang}.png`);
 }
 
-/** The transparent hero render, right side. */
+/** The hero's own still (the three packs, transparent), trimmed to the packs, right side. */
 const heroArt = async () => {
-  const img = await sharp(join(root, "public/images/hero-jerrycan.webp")).resize({ width: 520 }).png().toBuffer();
+  const img = await sharp(join(root, "public/images/hero-packs-900.webp")).trim({ threshold: 4 }).resize({ width: 500, height: H - BAND - 70, fit: "inside" }).png().toBuffer();
   const m = await sharp(img).metadata();
-  return [{ input: img, left: W - 520 - 30, top: Math.round((H - BAND - m.height) / 2) + 10 }];
+  return [{ input: img, left: W - m.width - 40, top: Math.round((H - BAND - m.height) / 2) }];
 };
 
 /** A big Hindi word as the graphic, right side. */
 const wordArt = (word, color) => async () => {
-  const t = await mukta(word, "bold", 150, color, 560);
+  const t = await text(word, FONTS.word, 150, color, 560);
   return [{ input: t.data, left: W - t.w - PAD + 10, top: Math.round((H - BAND - t.h) / 2) }];
 };
 
@@ -160,7 +204,7 @@ for (const p of products) {
       kicker: lang === "hi" ? "नेशनल एग्रो फ़ूड्स" : "National Agro Foods",
       title: p[lang],
       sub: null,
-      art: p.art ?? wordArt(p.word, p.accent),
+      art: p.art ?? wordArt(p.word, readable(p.accent, p.bg, p.ink)),
     });
   }
 }
