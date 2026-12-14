@@ -34,10 +34,10 @@ Every item here appears on the concept site as a clearly marked placeholder unti
 |---|---|---|
 | CN-20 | The full product, brand and pack matrix that is on sale today | partial (AUDIT 3.2) |
 | CN-21 | Cottonseed: confirm Viva Lite GEM packs (1 L pouch, 5 L jerry can, 15 L tin, 15 kg tin) and Wealthy packs | seen on vivalite.in 2024 and a 2020 banner |
-| CN-22 | Soyabean: is "Viva Lite Health" current? Uphaar packs? | seen in a 2022 page |
-| CN-23 | Palmolein: brand(s), packs, uses | nothing |
-| CN-24 | Vanaspati: brand(s) (Rass, Uphaar?), pack sizes, how it is made (hydrogenation, interesterification, blend), latest trans-fat test result | brands and packs from your notes only; process described in 2025 as "partially hydrogenated" |
-| CN-25 | Mustard oil: still made? Kachi ghani or expeller? Brand and packs | only template fields seen |
+| CN-22 | Soyabean: is "Viva Lite Health" current? Uphaar packs? | seen in a 2022 page. The 3D story shows only Uphaar 15 kg and 15 L tins and loose tanker supply. |
+| CN-23 | Palmolein: brand(s), packs, uses | nothing. The 3D story uses a tin labelled "Brand to be confirmed" and "Pack to be confirmed". |
+| CN-24 | Vanaspati: brand(s) (Rass, Uphaar?), pack sizes, how it is made (hydrogenation, interesterification, blend), latest trans-fat test result | brands and packs from your notes only; process described in 2025 as "partially hydrogenated". The 3D story shows Rass and Uphaar labels, a pouch and poly can marked "Size to be confirmed", and does not describe the process. |
+| CN-25 | Mustard oil: still made? Kachi ghani or expeller? Brand and packs | only template fields seen. The 3D story uses a tin labelled "Brand to be confirmed" and says so in the text. |
 | CN-26 | Current label text for each SKU (front and back), especially the nutrition tables | one 2024 Viva Lite 15 kg label photo |
 | CN-27 | Shelf life per product | Viva Lite cottonseed: best before 9 months (label) |
 | CN-28 | Lab reports or certificates of analysis per product (fatty acid profile; smoke point only if they have measured it) | none. Without these the site shows no smoke points or nutrient claims. |

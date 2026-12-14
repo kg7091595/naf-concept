@@ -189,10 +189,10 @@ for (const p of pages) {
 // Products: their own colour worlds (same values as src/content/products.ts)
 const products = [
   { slug: "cottonseed-oil", word: "बिनौला", en: "Refined cottonseed oil", hi: "रिफाइंड बिनौला तेल", bg: "#2E2219", ink: "#F3EDE4", accent: "#E2A93B", art: posterArt("public/posters/cottonseed/beat-1-landscape.webp") },
-  { slug: "soyabean-oil", word: "सोयाबीन", en: "Refined soyabean oil", hi: "रिफाइंड सोयाबीन तेल", bg: "#C9B07A", ink: "#2C2A14", accent: "#6F8A3A" },
-  { slug: "mustard-oil", word: "सरसों", en: "Mustard oil", hi: "सरसों का तेल", bg: "#ECC22B", ink: "#1B1A12", accent: "#3A2A12" },
-  { slug: "palmolein", word: "पामोलीन", en: "Refined palmolein", hi: "रिफाइंड पामोलीन", bg: "#D9792B", ink: "#241307", accent: "#3D5A2A" },
-  { slug: "vanaspati", word: "वनस्पति", en: "Vanaspati", hi: "वनस्पति", bg: "#EFE8D2", ink: "#1E3A22", accent: "#2F6B3A" },
+  { slug: "soyabean-oil", word: "सोयाबीन", en: "Refined soyabean oil", hi: "रिफाइंड सोयाबीन तेल", bg: "#C9B07A", ink: "#2C2A14", accent: "#6F8A3A", art: posterArt("public/posters/soyabean/beat-1-landscape.webp") },
+  { slug: "mustard-oil", word: "सरसों", en: "Mustard oil", hi: "सरसों का तेल", bg: "#1F2A12", ink: "#F4EFD8", accent: "#ECC22B", art: posterArt("public/posters/mustard/beat-1-landscape.webp") },
+  { slug: "palmolein", word: "पामोलीन", en: "Refined palmolein", hi: "रिफाइंड पामोलीन", bg: "#3A1512", ink: "#F7E6D4", accent: "#F08A2C", art: posterArt("public/posters/palmolein/beat-2-landscape.webp") },
+  { slug: "vanaspati", word: "वनस्पति", en: "Vanaspati", hi: "वनस्पति", bg: "#B7C59C", ink: "#1E3A22", accent: "#2F6B3A", art: posterArt("public/posters/vanaspati/beat-1-landscape.webp") },
 ];
 for (const p of products) {
   for (const lang of ["en", "hi"]) {
