@@ -24,8 +24,8 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
       template: hi ? "%s | नेशनल एग्रो फ़ूड्स (कॉन्सेप्ट)" : "%s | National Agro Foods (concept)",
     },
     description: hi
-      ? "भिवानी, हरियाणा में बने और पैक किए गए खाद्य तेल और वनस्पति। डीलरों के लिए आज के भाव। (कॉन्सेप्ट प्रस्ताव)"
-      : "Edible oils and vanaspati made and packed in Bhiwani, Haryana. Today's rates for dealers. (Concept proposal)",
+      ? "भिवानी, हरियाणा में बने और पैक किए गए खाद्य तेल और वनस्पति। खाद्य उत्पाद निर्माताओं के लिए थोक सप्लाई। (कॉन्सेप्ट प्रस्ताव)"
+      : "Edible oils and vanaspati made and packed in Bhiwani, Haryana. Bulk supply for food manufacturers. (Concept proposal)",
     // Unapproved concept: never indexed (also sent as an X-Robots-Tag header and in robots.txt).
     robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
     openGraph: { siteName: "National Agro Foods (concept)", locale: hi ? "hi_IN" : "en_IN", type: "website" },

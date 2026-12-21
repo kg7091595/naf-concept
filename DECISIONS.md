@@ -15,6 +15,16 @@ Answers to the Phase 1 questions, 13 Dec 2026.
 | 9 | Before and after | Our call: Internet Archive captures of the old sites, each labelled with its capture date, plus today's "can't connect" screen. |
 | 10 | Vercel project and repo | Vercel project `naf-concept` in the Hackstreet Boys team. Kartik asked (15 Dec 2026) for the GitHub repo to be public under the MIT licence; the licence covers the code only (see LICENSE and NOTICE). |
 
+> **Replaced (21 Dec 2026):** the company supplies food manufacturers, not dealers. The Dealer Rate Board, dealer pages, public sample rates and Kitchen page have been removed from the site. The main audience is now factory purchase and quality teams. The spec below is kept only as history.
+>
+> **New standout feature (chosen 21 Dec 2026): the Tanker Passport.** One page per bulk tanker, opened by a QR code: lab results checked against the buyer's own limits, seal numbers, last three loads, wash record and weight, then accept or raise a query at the gate.
+> - It runs on sample data in the browser and sends nothing. Data: `src/content/passport.ts`.
+> - Not known yet: whether National Agro Foods tests each lot and keeps these records (CN-57, CN-58). Do not present it as something they do today.
+> - Only soyabean oil and vanaspati are shown by tanker; the other oils are to be confirmed (CN-56).
+> - Retail packs (pouches and jerry cans) are removed from the text, labels, models and still images. Only 15 kg and 15 L tins and tankers remain.
+> - The QR codes use `SITE_URL`, so they open the live site only when that is set in the build.
+> - Live version: needs logins, a database and someone at the plant to enter each load.
+
 ## Dealer Rate Board: concept spec
 
 **Who sees what**

@@ -27,11 +27,11 @@ export function SiteHeader({ lang }: { lang: Locale }) {
       <nav className="nav-desktop" aria-label={ui.menu[lang]}>
         <NavLinks items={items} />
       </nav>
-      <Link className="rates-pill" href={`/${lang}/dealers/rates`}>
-        {ui.rates[lang]}
+      <Link className="quote-pill" href={`/${lang}/supply#enquiry`}>
+        {ui.requestQuote[lang]}
       </Link>
       <LangSwitch lang={lang} label={ui.language[lang]} />
-      <MobileMenu items={[{ href: `/${lang}/dealers/rates`, label: ui.rates[lang] }, ...items]} label={ui.menu[lang]} />
+      <MobileMenu items={[{ href: `/${lang}/supply#enquiry`, label: ui.requestQuote[lang] }, ...items]} label={ui.menu[lang]} />
     </header>
   );
 }

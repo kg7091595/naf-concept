@@ -86,8 +86,6 @@ def materials():
 def label(name, image, kind="tin"):
     if kind == "tin":
         return mat(name, "#FFFFFF", metallic=0.25, roughness=0.32, image=image)
-    if kind == "pouch":
-        return mat(name, "#FFFFFF", roughness=0.16, coat=0.4, image=image)
     return mat(name, "#FFFFFF", roughness=0.4, image=image)
 
 
@@ -210,16 +208,11 @@ def palmolein(M):
 def vanaspati(M):
     objs = {
         "Tin15kg": B.make_tin("Tin15kg", B.TIN15KG_H, label("Label_Tin15kg", "rass-vanaspati_tin-15kg.png"), M),
-        "Jerry5L": None,
-        "Pouch1L": None,
+        "Tanker": S.make_tanker(M),
         "Katori": S.make_katori(M),
         "Thali": S.make_thali(M),
         "Kadhai": S.kadhai(M, "Kadhai", S.puris),
     }
-    M["label_jerry"] = label("Label_Jerry5L", "rass-vanaspati_polycan.png", "jerry")
-    M["label_pouch"] = label("Label_Pouch1L", "rass-vanaspati_pouch.png", "pouch")
-    objs["Jerry5L"] = B.make_jerrycan(M)
-    objs["Pouch1L"] = B.make_pouch(M)
     beats = [
         {"id": "start", "camera": {"p": [0.10, 0.30, 1.25], "t": [0, 0.17, 0], "fov": 30, "fit": 0.8},
          "objects": {"Tin15kg": {"p": [0, 0, 0], "ry": -1.95, "s": 1}}},
@@ -227,17 +220,15 @@ def vanaspati(M):
          "objects": {"Tin15kg": {"p": [0, 0, 0], "ry": 0.38, "s": 1}}},
         {"id": "katori", "camera": {"p": [0.03, 0.30, 0.46], "t": [-0.01, 0.03, 0.05], "fov": 32, "fit": 0.85},
          "objects": {"Katori": {"p": [0, 0, 0.05], "ry": 0.2, "s": 1}}},
-        {"id": "packs", "camera": {"p": [-0.06, 0.24, 1.35], "t": [-0.03, 0.14, 0.03], "fov": 30, "fit": 1.3},
-         "objects": {"Pouch1L": {"p": [-0.27, 0, 0.2], "ry": 0.30, "s": 1}, "Jerry5L": {"p": [-0.04, 0, 0.06], "ry": 0.2, "s": 1},
-                     "Tin15kg": {"p": [0.25, 0, -0.1], "ry": 0.05, "s": 1}}},
+        {"id": "tanker", "camera": {"p": [0.18, 0.30, 1.05], "t": [0, 0.09, 0], "fov": 30, "fit": 1.1},
+         "objects": {"Tanker": {"p": [0, 0, 0], "ry": -0.55, "s": 1}}},
         {"id": "sweets", "camera": {"p": [0.0, 0.34, 0.56], "t": [0.0, 0.05, 0.05], "fov": 32, "fit": 0.8},
          "objects": {"Thali": {"p": [0, 0, 0.05], "ry": 0.2, "s": 1}}},
         {"id": "kitchen", "camera": {"p": [0.0, 0.60, 0.82], "t": [0.03, 0.12, -0.08], "fov": 32, "fit": 1.05},
          "objects": {"Kadhai": {"p": [0, 0, 0.08], "ry": 0.3, "s": 1}, "Tin15kg": {"p": [0.13, 0, -0.34], "ry": -0.25, "s": 1}}},
     ]
     labels = {"Label_Tin15kg": {"uphaar": "/models/labels/uphaar-vanaspati_tin-15kg.webp"}}
-    inspect = [("katori", ["Katori"], [0.1, 0.25, 0.35], [0.04, 0.03, 0]), ("thali", ["Thali"], [0, 0.3, 0.4], [0, 0.04, 0]),
-               ("polycan", ["Jerry5L"], [0.25, 0.25, 0.75], [0, 0.15, 0])]
+    inspect = [("katori", ["Katori"], [0.1, 0.25, 0.35], [0.04, 0.03, 0]), ("thali", ["Thali"], [0, 0.3, 0.4], [0, 0.04, 0])]
     return objs, {}, {}, beats, labels, inspect
 
 
@@ -303,7 +294,7 @@ def main():
         "product": SLUGS[PRODUCT],
         "stage": STAGES[PRODUCT],
         "exposure": EXPOSURE[PRODUCT],
-        "model": "/models/%s.glb" % PRODUCT,
+        "model": "/models/%s.glb%s" % (PRODUCT, "?v=2" if PRODUCT == "vanaspati" else ""),  # browsers keep models for a year: bump v when a file changes
         "labels": labels,
         "packs": list(objs),
         "clusters": {n: {"node": base.name, "spots": spots, "scale": k, "tilt": tilt} for n, (base, spots, k, tilt) in clusters.items()},

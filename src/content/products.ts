@@ -2,8 +2,9 @@ import type { L } from "./i18n";
 import type { NeededKey } from "./company";
 
 export type Pack = {
-  brand: string;
-  size: string;
+  /** Left out for loose supply by tanker. */
+  brand?: string;
+  size: L;
   kind: L;
   note?: L;
 };
@@ -27,9 +28,8 @@ export type Product = {
   extra?: NeededKey[];
 };
 
-const pouch: L = { en: "pouch", hi: "पाउच" };
-const jerry: L = { en: "jerry can", hi: "जैरी कैन" };
 const tin: L = { en: "tin", hi: "टिन" };
+const tanker: L = { en: "tanker", hi: "टैंकर" };
 
 export const products: Product[] = [
   {
@@ -38,19 +38,17 @@ export const products: Product[] = [
     word: "बिनौला",
     brands: { en: "Sold as Viva Lite GEM and Wealthy", hi: "Viva Lite GEM और Wealthy के नाम से" },
     use: {
-      en: "Light and neutral, so food keeps its own taste. Made for frying and everyday cooking.",
-      hi: "हल्का और सादा, ताकि खाने का अपना स्वाद बना रहे। तलने और रोज़ के खाने के लिए।",
+      en: "Light and neutral, so the food keeps its own taste. For frying namkeen, snacks and other foods.",
+      hi: "हल्का और सादा, ताकि खाने का अपना स्वाद बना रहे। नमकीन, स्नैक्स और दूसरी चीज़ें तलने के लिए।",
     },
     summary: {
-      en: "Our main oil. Four pack sizes, from a 1 litre pouch to a 15 kg tin.",
-      hi: "हमारा मुख्य तेल। चार पैक साइज़, 1 लीटर पाउच से 15 किलो टिन तक।",
+      en: "Our main oil, in 15 kg and 15 litre tins.",
+      hi: "हमारा मुख्य तेल, 15 किलो और 15 लीटर टिन में।",
     },
     packs: [
-      { brand: "Viva Lite GEM", size: "1 L", kind: pouch },
-      { brand: "Viva Lite GEM", size: "5 L", kind: jerry },
-      { brand: "Viva Lite GEM", size: "15 L", kind: tin },
-      { brand: "Viva Lite GEM", size: "15 kg", kind: tin, note: { en: "16.48 L", hi: "16.48 लीटर" } },
-      { brand: "Wealthy", size: "15 kg", kind: tin },
+      { brand: "Viva Lite GEM", size: { en: "15 L", hi: "15 लीटर" }, kind: tin },
+      { brand: "Viva Lite GEM", size: { en: "15 kg", hi: "15 किलो" }, kind: tin, note: { en: "16.48 L", hi: "16.48 लीटर" } },
+      { brand: "Wealthy", size: { en: "15 kg", hi: "15 किलो" }, kind: tin },
     ],
     packsSource: {
       en: "From pack photos on vivalite.in (2024) and a Wealthy tin image (2020). To be confirmed (CN-21).",
@@ -70,15 +68,16 @@ export const products: Product[] = [
     name: { en: "Refined soyabean oil", hi: "रिफाइंड सोयाबीन तेल" },
     word: "सोयाबीन",
     brands: { en: "Sold as Uphaar, and loose by tanker", hi: "उपहार के नाम से, और टैंकर में खुला" },
-    use: { en: "For everyday cooking and frying.", hi: "रोज़ के खाने और तलने के लिए।" },
+    use: { en: "For frying and food processing.", hi: "तलने और फ़ूड प्रोसेसिंग के लिए।" },
     summary: {
       en: "In 15 kg and 15 L tins, and loose by tanker for bulk buyers.",
       hi: "15 किलो और 15 लीटर टिन में, और थोक खरीदारों के लिए टैंकर में खुला।",
     },
     packs: [
-      { brand: "Uphaar", size: "15 kg", kind: tin },
-      { brand: "Uphaar", size: "15 L", kind: tin },
-      { brand: "Viva Lite Health", size: "15 kg, 15 L, 5 L, 1 L", kind: { en: "tins, can, pouch", hi: "टिन, कैन, पाउच" }, note: { en: "brand to confirm", hi: "ब्रांड की पुष्टि बाकी" } },
+      { brand: "Uphaar", size: { en: "15 kg", hi: "15 किलो" }, kind: tin },
+      { brand: "Uphaar", size: { en: "15 L", hi: "15 लीटर" }, kind: tin },
+      { size: { en: "Loose", hi: "खुला" }, kind: tanker, note: { en: "tanker sizes to confirm", hi: "टैंकर साइज़ की पुष्टि बाकी" } },
+      { brand: "Viva Lite Health", size: { en: "15 kg, 15 L", hi: "15 किलो, 15 लीटर" }, kind: tin, note: { en: "brand to confirm", hi: "ब्रांड की पुष्टि बाकी" } },
     ],
     packsSource: {
       en: "From the old soyabean page (2022). Is Viva Lite Health still sold? (CN-22)",
@@ -93,7 +92,7 @@ export const products: Product[] = [
     name: { en: "Mustard oil", hi: "सरसों का तेल" },
     word: "सरसों",
     brands: { en: "Brand to be confirmed", hi: "ब्रांड की पुष्टि बाकी" },
-    use: { en: "For tadka, pickles and the sharp taste of North Indian cooking.", hi: "तड़के, अचार और उत्तर भारतीय खाने के तीखे स्वाद के लिए।" },
+    use: { en: "For pickles, seasonings and foods that need its sharp taste.", hi: "अचार, मसालों और उन चीज़ों के लिए जिनमें इसका तीखा स्वाद चाहिए।" },
     summary: {
       en: "Listed on the old site with no pack details. Still made? To be confirmed.",
       hi: "पुरानी साइट पर बिना पैक जानकारी के। क्या अभी भी बनता है? पुष्टि बाकी।",
@@ -110,7 +109,7 @@ export const products: Product[] = [
     name: { en: "Refined palmolein", hi: "रिफाइंड पामोलीन" },
     word: "पामोलीन",
     brands: { en: "Brand to be confirmed", hi: "ब्रांड की पुष्टि बाकी" },
-    use: { en: "For deep frying and commercial kitchens.", hi: "डीप फ्राई और कमर्शियल किचन के लिए।" },
+    use: { en: "For deep frying in volume.", hi: "ज़्यादा मात्रा में डीप फ्राई के लिए।" },
     summary: {
       en: "Listed on the old site with no brand or pack details.",
       hi: "पुरानी साइट पर बिना ब्रांड या पैक जानकारी के।",
@@ -129,11 +128,12 @@ export const products: Product[] = [
     brands: { en: "Sold as Rass and Uphaar (to confirm)", hi: "रस और उपहार के नाम से (पुष्टि बाकी)" },
     use: { en: "For sweets, baking and frying.", hi: "मिठाई, बेकिंग और तलने के लिए।" },
     summary: {
-      en: "Pouches to 15 kg tins, and loose by tanker. Pack list and process to be confirmed.",
-      hi: "पाउच से 15 किलो टिन तक, और टैंकर में खुला। पैक और प्रक्रिया की पुष्टि बाकी।",
+      en: "In 15 kg tins, and loose by tanker. Tin sizes and process to be confirmed.",
+      hi: "15 किलो टिन में, और टैंकर में खुला। टिन साइज़ और प्रक्रिया की पुष्टि बाकी।",
     },
     packs: [
-      { brand: "Rass, Uphaar", size: "500 ml to 15 kg", kind: { en: "pouches, poly cans, tins", hi: "पाउच, पॉली कैन, टिन" }, note: { en: "to confirm", hi: "पुष्टि बाकी" } },
+      { brand: "Rass, Uphaar", size: { en: "15 kg", hi: "15 किलो" }, kind: tin, note: { en: "to confirm", hi: "पुष्टि बाकी" } },
+      { size: { en: "Loose", hi: "खुला" }, kind: tanker, note: { en: "tanker sizes to confirm", hi: "टैंकर साइज़ की पुष्टि बाकी" } },
     ],
     packsSource: {
       en: "From the client's notes; no stored vanaspati page was found (CN-24).",

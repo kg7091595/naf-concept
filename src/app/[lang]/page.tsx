@@ -4,48 +4,56 @@ import { notFound } from "next/navigation";
 import { HeroStage } from "@/components/hero/HeroStage";
 import { Placeholder } from "@/components/Placeholder";
 import { ProductList } from "@/components/ProductList";
-import { RateTicker } from "@/components/rates/RateTicker";
 import { ui } from "@/content/dict";
-import { hasLocale, type Locale } from "@/content/i18n";
+import { hasLocale } from "@/content/i18n";
+import { tankers, tests } from "@/content/passport";
+import { getProduct } from "@/content/products";
 import { share } from "@/lib/share";
-import { SAMPLE_NOTE } from "@/content/rates";
 
 const copy = {
   en: {
     title1: "From Village Chang",
-    title2: "to your kadhai.",
-    explore: "Explore the oils",
+    title2: "to your factory.",
+    explore: "See a Tanker Passport",
+    ppTitle: "Know the oil before the tanker arrives",
+    ppBody: "Every bulk tanker gets one page: lab results checked against your limits, seal numbers, the last three loads and the weight. Your gate team opens it with one scan.",
+    ppOpen: "Open a sample passport",
+    ppHow: "How it works",
+    ppSample: "Sample data",
+    ppInside: "Inside limit",
+    ppMax: "max",
     brandsLabel: "Our brands",
-    hint: "Drag a pack to spin it. Tap it to scatter.",
-    live: "Today's rates",
-    lede: "Edible oils and vanaspati, made and packed in Bhiwani, Haryana.",
+    hint: "Drag the tanker or a tin to spin it. Tap to scatter.",
+    lede: "Edible oils and vanaspati for food manufacturers, made and packed in Bhiwani, Haryana.",
     still: "3D renders with concept labels.",
-    still_alt: "Viva Lite GEM refined cottonseed oil in a 5 litre jerry can, a 15 kg tin and a 1 litre pack, with cotton bolls",
-    dealers: "Dealers: today's rates are up",
-    dealersBody: "Check them, then order at today's rate from your phone.",
+    still_alt: "A steel road tanker in front of two Uphaar refined soyabean oil tins, 15 litre and 15 kg, with soya pods",
     products: "What we make",
     productsBody: "Four oils and vanaspati, sold under four brands: Viva Lite, Wealthy, Uphaar and Rass.",
     tanker: "Buying by the tanker?",
-    tankerBody: "Soyabean oil is also supplied loose, by tanker.",
+    tankerBody: "Soyabean oil and vanaspati are also supplied loose, by tanker.",
     plant: "Made and packed in Village Chang",
     plantBody: "National Agro Foods makes and packs edible oil on the Meham–Bhiwani road, in Bhiwani district, Haryana.",
   },
   hi: {
     title1: "गाँव चांग से",
-    title2: "आपकी कड़ाही तक।",
-    explore: "हमारे तेल देखें",
+    title2: "आपकी फ़ैक्ट्री तक।",
+    explore: "टैंकर पासपोर्ट देखें",
+    ppTitle: "टैंकर पहुँचने से पहले तेल को जानें",
+    ppBody: "हर थोक टैंकर का एक पेज: आपकी सीमा से मिलाए गए लैब नतीजे, सील नंबर, पिछले तीन लोड और वज़न। आपकी गेट टीम इसे एक स्कैन में खोलती है।",
+    ppOpen: "नमूना पासपोर्ट खोलें",
+    ppHow: "यह कैसे काम करता है",
+    ppSample: "नमूना डेटा",
+    ppInside: "सीमा के अंदर",
+    ppMax: "अधिकतम",
     brandsLabel: "हमारे ब्रांड",
-    hint: "पैक को घुमाने के लिए खींचें। बिखेरने के लिए टैप करें।",
-    live: "आज के भाव",
-    lede: "खाद्य तेल और वनस्पति, भिवानी, हरियाणा में बने और पैक किए गए।",
+    hint: "टैंकर या टिन को खींचकर घुमाएँ। बिखेरने के लिए टैप करें।",
+    lede: "खाद्य उत्पाद निर्माताओं के लिए खाद्य तेल और वनस्पति, भिवानी, हरियाणा में बने और पैक किए गए।",
     still: "कॉन्सेप्ट लेबल वाले 3D रेंडर।",
-    still_alt: "Viva Lite GEM रिफाइंड बिनौला तेल: 5 लीटर जैरी कैन, 15 किलो टिन और 1 लीटर पैक, कपास के डोडों के साथ",
-    dealers: "डीलर: आज के भाव जारी हो गए हैं",
-    dealersBody: "भाव देखें और फ़ोन से आज के भाव पर ऑर्डर करें।",
+    still_alt: "स्टील का टैंकर, पीछे उपहार रिफाइंड सोयाबीन तेल के 15 लीटर और 15 किलो के दो टिन, सोयाबीन की फलियों के साथ",
     products: "हम क्या बनाते हैं",
     productsBody: "चार तेल और वनस्पति, चार ब्रांड के नाम से: Viva Lite, Wealthy, उपहार और रस।",
     tanker: "टैंकर में खरीदना है?",
-    tankerBody: "सोयाबीन तेल टैंकर में खुला भी मिलता है।",
+    tankerBody: "सोयाबीन तेल और वनस्पति टैंकर में खुले भी मिलते हैं।",
     plant: "गाँव चांग में बना और पैक हुआ",
     plantBody: "नेशनल एग्रो फ़ूड्स भिवानी ज़िले, हरियाणा में महम–भिवानी रोड पर खाद्य तेल बनाता और पैक करता है।",
   },
@@ -57,8 +65,8 @@ export async function generateMetadata({ params }: PageProps<"/[lang]">): Promis
   const title = lang === "hi" ? "नेशनल एग्रो फ़ूड्स, भिवानी: खाद्य तेल और वनस्पति" : "National Agro Foods, Bhiwani: edible oils and vanaspati";
   const description =
     lang === "hi"
-      ? "भिवानी, हरियाणा में बने और पैक किए गए खाद्य तेल और वनस्पति। डीलरों के लिए आज के भाव। (कॉन्सेप्ट प्रस्ताव)"
-      : "Edible oils and vanaspati made and packed in Bhiwani, Haryana. Today's rates for dealers. (Concept proposal)";
+      ? "भिवानी, हरियाणा में बने और पैक किए गए खाद्य तेल और वनस्पति। खाद्य उत्पाद निर्माताओं के लिए थोक सप्लाई। (कॉन्सेप्ट प्रस्ताव)"
+      : "Edible oils and vanaspati made and packed in Bhiwani, Haryana. Bulk supply for food manufacturers. (Concept proposal)";
   return {
     alternates: { canonical: `/${lang}`, languages: { en: "/en", hi: "/hi" } },
     ...share(lang, "home", title, description, `/${lang}`),
@@ -69,6 +77,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const t = copy[lang];
+  const sample = tankers[0]; // the one with every result inside its sample limit
   return (
     <>
       <section className="hero" aria-labelledby="hero-title">
@@ -78,10 +87,10 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           </h1>
           <p className="lede">{t.lede}</p>
           <div className="actions">
-            <Link className="btn btn-solid" href={`/${lang}/dealers/rates`}>
-              {ui.seeRates[lang]}
+            <Link className="btn btn-solid" href={`/${lang}/supply#enquiry`}>
+              {ui.requestQuote[lang]}
             </Link>
-            <Link className="btn btn-line" href={`/${lang}/products`}>
+            <Link className="btn btn-line" href={`/${lang}/passport`}>
               {t.explore}
             </Link>
           </div>
@@ -95,7 +104,41 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <HeroStage alt={t.still_alt} caption={t.still} hint={t.hint} />
       </section>
 
-      <DealerBand lang={lang} title={t.dealers} body={t.dealersBody} live={t.live} />
+      <section className="section alt pp-band" aria-labelledby="pp-title">
+        <div className="section-head">
+          <h2 id="pp-title">{t.ppTitle}</h2>
+          <p>{t.ppBody}</p>
+          <div className="actions" style={{ marginTop: "1.5rem" }}>
+            <Link className="btn btn-solid" href={`/${lang}/passport/${sample.id}`}>
+              {t.ppOpen}
+            </Link>
+            <Link className="btn btn-line" href={`/${lang}/passport`}>
+              {t.ppHow}
+            </Link>
+          </div>
+        </div>
+        <div className="pp-card pp-mini">
+          <span className="pp-chip">{t.ppSample}</span>
+          <h3>
+            {getProduct(sample.slug)?.name[lang]}, {sample.netKg / 1000} {lang === "hi" ? "टन" : "tonnes"}
+          </h3>
+          <dl>
+            {sample.results.map((r) => (
+              <div key={r.test}>
+                <dt>{tests[r.test].label[lang]}</dt>
+                <dd>
+                  <b>{r.value}</b> <span className="note">({t.ppMax} {tests[r.test].sampleMax} {tests[r.test].unit})</span>
+                </dd>
+                <dd>
+                  <span className="pp-chip" data-tone="ok">
+                    {t.ppInside}
+                  </span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
 
       <section className="section" aria-labelledby="products-title">
         <div className="section-head">
@@ -114,8 +157,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           </p>
         </div>
         <div className="actions">
-          <Link className="btn btn-plain" href={`/${lang}/dealers#bulk`}>
-            {ui.bulkPrice[lang]}
+          <Link className="btn btn-plain" href={`/${lang}/supply#enquiry`}>
+            {ui.requestQuote[lang]}
           </Link>
         </div>
       </section>
@@ -143,32 +186,5 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </div>
       </section>
     </>
-  );
-}
-
-function DealerBand({ lang, title, body, live }: { lang: Locale; title: string; body: string; live: string }) {
-  return (
-    <section className="dealers-band" aria-labelledby="dealer-title">
-      <div>
-        <h2 id="dealer-title">{title}</h2>
-        <p>{body}</p>
-        <div className="actions">
-          <Link className="btn btn-solid" href={`/${lang}/dealers/rates`}>
-            {ui.seeRates[lang]}
-          </Link>
-          <Link className="btn btn-line" href={`/${lang}/dealers#become`}>
-            {ui.becomeDealer[lang]}
-          </Link>
-        </div>
-      </div>
-      <div className="rate-card spot">
-        <div className="rate-card-head">
-          <b>{live}</b>
-          <span>{lang === "hi" ? "15 किलो / 15 लीटर टिन" : "15 kg / 15 L tins"}</span>
-        </div>
-        <RateTicker lang={lang} ids={["vl-cs-15kg", "we-cs-15kg", "up-sy-15l"]} />
-        <p className="note">{SAMPLE_NOTE[lang]}</p>
-      </div>
-    </section>
   );
 }

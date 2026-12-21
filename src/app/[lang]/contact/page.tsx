@@ -11,7 +11,7 @@ import { hasLocale } from "@/content/i18n";
 const copy = {
   en: {
     title: "Contact",
-    lede: "Call, write or visit the plant. Dealers and bulk buyers can also use the dealer page.",
+    lede: "Call, write or visit the plant. For a quote, send your requirement on the bulk supply page.",
     description: "Address and contact details for National Agro Foods, Village Chang, Bhiwani, Haryana.",
     visit: "Visit",
     addrNote: "Address as printed on our pack labels.",
@@ -22,11 +22,11 @@ const copy = {
     phone: "Phone number",
     phoneHint: "Demo: you can type any number. It is not sent.",
     message: "Message",
-    dealers: "Dealers and bulk buyers",
+    quote: "Need a quote?",
   },
   hi: {
     title: "संपर्क",
-    lede: "फ़ोन करें, लिखें या प्लांट आएँ। डीलर और थोक खरीदार डीलर पेज भी इस्तेमाल कर सकते हैं।",
+    lede: "फ़ोन करें, लिखें या प्लांट आएँ। कोटेशन के लिए थोक सप्लाई पेज पर अपनी ज़रूरत भेजें।",
     description: "नेशनल एग्रो फ़ूड्स, गाँव चांग, भिवानी, हरियाणा का पता और संपर्क।",
     visit: "पता",
     addrNote: "पैक लेबल पर छपे अनुसार पता।",
@@ -37,7 +37,7 @@ const copy = {
     phone: "फ़ोन नंबर",
     phoneHint: "डेमो: कोई भी नंबर लिखें। यह भेजा नहीं जाएगा।",
     message: "संदेश",
-    dealers: "डीलर और थोक खरीदार",
+    quote: "कोटेशन चाहिए?",
   },
 };
 
@@ -83,13 +83,10 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
               <Placeholder k="email" lang={lang} />
             </li>
           </ul>
-          <h2 style={{ fontSize: "1.6rem", marginTop: "2rem" }}>{t.dealers}</h2>
+          <h2 style={{ fontSize: "1.6rem", marginTop: "2rem" }}>{t.quote}</h2>
           <div className="actions" style={{ marginTop: ".75rem" }}>
-            <Link className="btn btn-solid" href={`/${lang}/dealers/rates`}>
-              {ui.dealerLogin[lang]}
-            </Link>
-            <Link className="btn btn-line" href={`/${lang}/dealers#bulk`}>
-              {ui.bulkPrice[lang]}
+            <Link className="btn btn-solid" href={`/${lang}/supply#enquiry`}>
+              {ui.requestQuote[lang]}
             </Link>
           </div>
         </section>

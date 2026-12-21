@@ -36,15 +36,18 @@ Every item here appears on the concept site as a clearly marked placeholder unti
 | CN-21 | Cottonseed: confirm Viva Lite GEM packs (1 L pouch, 5 L jerry can, 15 L tin, 15 kg tin) and Wealthy packs | seen on vivalite.in 2024 and a 2020 banner |
 | CN-22 | Soyabean: is "Viva Lite Health" current? Uphaar packs? | seen in a 2022 page. The 3D story shows only Uphaar 15 kg and 15 L tins and loose tanker supply. |
 | CN-23 | Palmolein: brand(s), packs, uses | nothing. The 3D story uses a tin labelled "Brand to be confirmed" and "Pack to be confirmed". |
-| CN-24 | Vanaspati: brand(s) (Rass, Uphaar?), pack sizes, how it is made (hydrogenation, interesterification, blend), latest trans-fat test result | brands and packs from your notes only; process described in 2025 as "partially hydrogenated". The 3D story shows Rass and Uphaar labels, a pouch and poly can marked "Size to be confirmed", and does not describe the process. |
+| CN-24 | Vanaspati: brand(s) (Rass, Uphaar?), pack sizes, how it is made (hydrogenation, interesterification, blend), latest trans-fat test result | brands and packs from your notes only; process described in 2025 as "partially hydrogenated". The 3D story shows Rass and Uphaar 15 kg tins and a tanker, and does not describe the process. |
 | CN-25 | Mustard oil: still made? Kachi ghani or expeller? Brand and packs | only template fields seen. The 3D story uses a tin labelled "Brand to be confirmed" and says so in the text. |
 | CN-26 | Current label text for each SKU (front and back), especially the nutrition tables | one 2024 Viva Lite 15 kg label photo |
 | CN-27 | Shelf life per product | Viva Lite cottonseed: best before 9 months (label) |
 | CN-28 | Lab reports or certificates of analysis per product (fatty acid profile; smoke point only if they have measured it) | none. Without these the site shows no smoke points or nutrient claims. |
 | CN-29 | Refining process actually used (steps, physical or chemical refining) and any plant photos | none |
 | CN-30 | Bulk terms: tanker sizes, minimum order, delivery area, typical lead time | "loose in tankers" mentioned once |
-| CN-31 | Dealer regions (for a "where we supply" map), if they want one | none |
-| CN-32 | Rate Board: which packs get a published rate; whether rates include GST and freight; who publishes rates and how often; which dealers get a login | none; the demo uses labelled sample rates |
+| CN-31 | Regions supplied (for a "where we supply" map), if they want one | none |
+| CN-32 | No longer needed: the Rate Board was removed (21 Dec 2026) | none |
+| CN-56 | Which oils are sold loose by tanker | soyabean oil (2022 page) and vanaspati (your notes) |
+| CN-57 | How each lot is tested: own lab or outside lab, which tests, and whether a certificate goes with each tanker | none. The Tanker Passport shows made-up results, marked as sample data. |
+| CN-58 | Which seal, wash, previous load and weighbridge records are kept today | none; sample data only |
 
 ## Brand assets
 

@@ -9,7 +9,7 @@ import { useEffect } from "react";
  * Mouse and trackpad only, and nothing at all when the user prefers reduced motion.
  * The visual work is all CSS: this only writes four custom properties.
  */
-const MAGNETIC = ".btn, .rates-pill";
+const MAGNETIC = ".btn, .quote-pill";
 const STRENGTH = 0.28;
 const MAX = 10; // px
 

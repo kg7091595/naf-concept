@@ -1,7 +1,7 @@
 """
 Models for the soyabean, mustard, palmolein and vanaspati stories.
 Imported by blender/build_story.py. Built at the origin, base on z = 0, front facing -Y.
-Shared helpers and the base packs (tin, jerry can, pouch) come from build_cottonseed.py.
+Shared helpers and the base tins come from build_cottonseed.py.
 """
 
 import bmesh

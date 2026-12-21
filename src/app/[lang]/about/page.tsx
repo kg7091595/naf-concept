@@ -13,7 +13,7 @@ const copy = {
     description: "National Agro Foods makes and packs edible oil and vanaspati in Village Chang, Bhiwani, Haryana. Brands: Viva Lite, Wealthy, Uphaar, Rass.",
     brands: "Four brands",
     brandRows: [
-      ["Viva Lite", "Viva Lite GEM refined cottonseed oil, in 1 L, 5 L, 15 L and 15 kg packs. A Viva Lite Health soyabean oil is to be confirmed."],
+      ["Viva Lite", "Viva Lite GEM refined cottonseed oil, in 15 kg and 15 L tins. A Viva Lite Health soyabean oil is to be confirmed."],
       ["Wealthy", "Refined cottonseed oil in a 15 kg tin."],
       ["Uphaar", "Refined soyabean oil in 15 kg and 15 L tins. Vanaspati to be confirmed."],
       ["Rass", "Vanaspati, to be confirmed."],
@@ -31,7 +31,7 @@ const copy = {
     description: "नेशनल एग्रो फ़ूड्स गाँव चांग, भिवानी, हरियाणा में खाद्य तेल और वनस्पति बनाता और पैक करता है। ब्रांड: Viva Lite, Wealthy, उपहार, रस।",
     brands: "चार ब्रांड",
     brandRows: [
-      ["Viva Lite", "Viva Lite GEM रिफाइंड बिनौला तेल, 1 लीटर, 5 लीटर, 15 लीटर और 15 किलो पैक में। Viva Lite Health सोयाबीन तेल की पुष्टि बाकी।"],
+      ["Viva Lite", "Viva Lite GEM रिफाइंड बिनौला तेल, 15 किलो और 15 लीटर टिन में। Viva Lite Health सोयाबीन तेल की पुष्टि बाकी।"],
       ["Wealthy", "15 किलो टिन में रिफाइंड बिनौला तेल।"],
       ["उपहार", "15 किलो और 15 लीटर टिन में रिफाइंड सोयाबीन तेल। वनस्पति की पुष्टि बाकी।"],
       ["रस", "वनस्पति, पुष्टि बाकी।"],

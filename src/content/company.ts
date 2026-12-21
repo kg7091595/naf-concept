@@ -38,16 +38,17 @@ export const needed = {
   labReports: { id: "CN-28", label: { en: "Lab reports per product", hi: "हर उत्पाद की लैब रिपोर्ट" } },
   process: { id: "CN-29", label: { en: "How the oil is refined, and plant photos", hi: "तेल कैसे रिफाइन होता है, और प्लांट की तस्वीरें" } },
   bulk: { id: "CN-30", label: { en: "Tanker sizes, minimum order, delivery area, lead time", hi: "टैंकर साइज़, न्यूनतम ऑर्डर, डिलीवरी क्षेत्र, समय" } },
-  regions: { id: "CN-31", label: { en: "Regions where dealers are supplied", hi: "किन क्षेत्रों में डीलरों को सप्लाई" } },
-  rateTerms: { id: "CN-32", label: { en: "Whether rates include GST and freight", hi: "भाव में GST और भाड़ा शामिल है या नहीं" } },
+  regions: { id: "CN-31", label: { en: "Regions supplied", hi: "किन क्षेत्रों में सप्लाई" } },
   packSizes: { id: "CN-44", label: { en: "Real pack sizes, caps and seals", hi: "पैक के असली नाप, ढक्कन और सील" } },
   motto: { id: "CN-50", label: { en: "Approved motto, vision and mission text", hi: "मंज़ूर किया हुआ मोटो, विज़न और मिशन" } },
-  recipes: { id: "CN-51", label: { en: "Recipes they own, or approval for new ones", hi: "उनकी अपनी रेसिपी, या नई रेसिपी की मंज़ूरी" } },
   soyaPacks: { id: "CN-22", label: { en: "Soyabean: current brands and packs", hi: "सोयाबीन: वर्तमान ब्रांड और पैक" } },
   palmPacks: { id: "CN-23", label: { en: "Palmolein: brand, packs and uses", hi: "पामोलीन: ब्रांड, पैक और उपयोग" } },
   vanaspatiPacks: { id: "CN-24", label: { en: "Vanaspati: brands, packs, how it is made", hi: "वनस्पति: ब्रांड, पैक, कैसे बनता है" } },
   mustardPacks: { id: "CN-25", label: { en: "Mustard oil: still made? Brand and packs", hi: "सरसों तेल: क्या अभी बनता है? ब्रांड और पैक" } },
-  cookingUse: { id: "CN-55", label: { en: "Approved cooking uses for each oil", hi: "हर तेल के मंज़ूर किए गए खाना पकाने के उपयोग" } },
+  tankerOils: { id: "CN-56", label: { en: "Which oils are sold loose by tanker", hi: "कौन से तेल टैंकर में खुले बिकते हैं" } },
+  lotTests: { id: "CN-57", label: { en: "How each lot is tested: own lab or outside, which tests, certificate per tanker", hi: "हर लॉट की जाँच कैसे होती है: अपनी लैब या बाहर की, कौन से टेस्ट, हर टैंकर का सर्टिफ़िकेट" } },
+  tankerRecords: { id: "CN-58", label: { en: "Seal, wash, previous load and weighbridge records kept today", hi: "सील, धुलाई, पिछले लोड और धर्मकाँटे के कौन से रिकॉर्ड आज रखे जाते हैं" } },
+  cookingUse: { id: "CN-55", label: { en: "Approved uses for each oil", hi: "हर तेल के मंज़ूर किए गए उपयोग" } },
 } as const;
 
 export type NeededKey = keyof typeof needed;

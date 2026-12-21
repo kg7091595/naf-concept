@@ -7,7 +7,7 @@ import type { Locale } from "@/content/i18n";
 export type Field = {
   name: string;
   label: string;
-  type?: "text" | "tel" | "number" | "select" | "textarea" | "checkboxes";
+  type?: "text" | "tel" | "email" | "number" | "select" | "textarea" | "checkboxes";
   options?: string[];
   required?: boolean;
   hint?: string;

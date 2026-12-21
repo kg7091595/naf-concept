@@ -18,7 +18,7 @@ export type HeroSceneProps = {
 };
 
 /**
- * Home hero: the real Blender packs float in the night. Drag one to spin it (it keeps its
+ * Home hero: a road tanker and the two bulk tins, all Blender models, float in the night. Drag one to spin it (it keeps its
  * momentum and settles); tap one and it disintegrates into saffron dust, then re-forms.
  */
 export default function HeroScene(props: HeroSceneProps) {
@@ -211,18 +211,17 @@ function sampleSurface(root: THREE.Object3D, count: number, rand: () => number) 
   return g;
 }
 
-/* Layout: real relative sizes (all packs share one scale), arranged as a loose still life. */
-const SCALE = 1.85;
-const LAYOUT: { name: string; pos: [number, number, number]; ry: number; phase: number }[] = [
-  { name: "Tin15kg", pos: [0.0, 0.05, -0.24], ry: -0.32, phase: 0 },
-  { name: "Jerry5L", pos: [-0.47, -0.09, 0.12], ry: 0.55, phase: 1.7 },
-  { name: "Pouch1L", pos: [0.47, -0.07, 0.14], ry: -0.5, phase: 3.1 },
+/* Layout: the two bulk tins share one real scale. The tanker is a 1:20 model, shown larger so it reads in front. */
+const SCALE = 1.7;
+const LAYOUT: { name: string; pos: [number, number, number]; ry: number; phase: number; k?: number }[] = [
+  { name: "Tin15L", pos: [-0.26, 0.25, -0.3], ry: 0.34, phase: 1.7 },
+  { name: "Tin15kg", pos: [0.26, 0.28, -0.34], ry: -0.26, phase: 0 },
+  { name: "Tanker", pos: [0.0, -0.36, 0.3], ry: -0.42, phase: 3.1, k: 1.12 },
 ];
-/* Bolls rest along one ground line in front of the packs, evenly spaced: x, y, z, size. */
-const BOLLS: [number, number, number, number][] = [
-  [-0.55, -0.41, 0.42, 0.8],
-  [0.02, -0.44, 0.5, 0.95],
-  [0.56, -0.4, 0.4, 0.78],
+/* Soya pods rest along one ground line in front: x, y, z, size. */
+const PODS: [number, number, number, number][] = [
+  [-0.46, -0.5, 0.52, 0.75],
+  [0.5, -0.5, 0.44, 0.7],
 ];
 
 type PackState = {
@@ -249,13 +248,13 @@ function Packs({ model, onReady, onGrab }: HeroSceneProps) {
   const ready = useRef(false);
 
   const packs = useMemo<PackState[]>(() => {
-    return LAYOUT.flatMap(({ name, pos, ry, phase }) => {
+    return LAYOUT.flatMap(({ name, pos, ry, phase, k = 1 }) => {
       const src = gltf.scene.getObjectByName(name);
       if (!src) return [];
       const obj = src.clone(true);
       obj.position.set(0, 0, 0);
       obj.rotation.set(0, 0, 0);
-      obj.scale.setScalar(SCALE);
+      obj.scale.setScalar(SCALE * k);
       // Spin around the pack's centre, not its base.
       const box = new THREE.Box3().setFromObject(obj);
       const centre = box.getCenter(new THREE.Vector3());
@@ -295,15 +294,15 @@ function Packs({ model, onReady, onGrab }: HeroSceneProps) {
     });
   }, [gltf]);
 
-  const bolls = useMemo(() => {
+  const pods = useMemo(() => {
     const g = new THREE.Group();
-    const boll = gltf.scene.getObjectByName("Boll");
-    if (!boll) return g;
-    BOLLS.forEach(([x, y, z, s], i) => {
-      const b = boll.clone(true);
+    const pod = gltf.scene.getObjectByName("Pod");
+    if (!pod) return g;
+    PODS.forEach(([x, y, z, s], i) => {
+      const b = pod.clone(true);
       b.position.set(x, y, z);
       b.rotation.set(0.3 * Math.sin(i * 2), i * 1.9, 0.2 * Math.cos(i));
-      b.scale.setScalar(SCALE * s * 1.4);
+      b.scale.setScalar(SCALE * s * 2.4);
       g.add(b);
     });
     return g;
@@ -433,7 +432,7 @@ function Packs({ model, onReady, onGrab }: HeroSceneProps) {
       p.uniforms.uInv.value.copy(p.pivot.matrixWorld).invert();
     });
 
-    bolls.position.y = Math.sin(t * 0.8) * 0.015;
+    pods.position.y = Math.sin(t * 0.8) * 0.015;
 
     if (!ready.current) {
       ready.current = true;
@@ -460,7 +459,7 @@ function Packs({ model, onReady, onGrab }: HeroSceneProps) {
           }}
         />
       ))}
-      <primitive object={bolls} />
+      <primitive object={pods} />
     </group>
   );
 }

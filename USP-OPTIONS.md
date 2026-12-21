@@ -1,5 +1,7 @@
 # Phase 1A: the standout feature
 
+> **Out of date (21 Dec 2026):** these options were written for a dealer business. See the note in [DECISIONS.md](DECISIONS.md).
+
 > **Decision (13 Dec 2026): C, the Dealer Rate Board.** It overrides the recommendation below. The spec is in [DECISIONS.md](DECISIONS.md).
 
 What a founder of a regional oil business worries about: dealer orders that arrive as vague phone calls, buyers' trust, refilled or look-alike tins, daily price swings, and shelf space against national brands. Three ideas follow, then a recommendation.

@@ -30,6 +30,7 @@ const copy = {
     kind: "Pack",
     open: "Still to confirm with National Agro Foods",
     others: "Other products",
+    noBrand: "No brand",
     noPacks: "Pack sizes are not known yet.",
     statements: "Also printed on the label",
     renders: "Images are 3D renders with concept labels, not photos of the real packs.",
@@ -43,6 +44,7 @@ const copy = {
     kind: "पैक",
     open: "National Agro Foods से पुष्टि बाकी",
     others: "दूसरे उत्पाद",
+    noBrand: "बिना ब्रांड",
     noPacks: "पैक साइज़ अभी पता नहीं हैं।",
     statements: "लेबल पर यह भी छपा है",
     renders: "तस्वीरें कॉन्सेप्ट लेबल वाले 3D रेंडर हैं, असली पैक की फ़ोटो नहीं।",
@@ -105,11 +107,8 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
           {p.summary[lang]}
         </p>
         <div className="actions">
-          <Link className="btn btn-solid" href={`/${lang}/dealers/rates`}>
-            {ui.seeRates[lang]}
-          </Link>
-          <Link className="btn btn-line" href={`/${lang}/dealers#bulk`}>
-            {ui.bulkPrice[lang]}
+          <Link className="btn btn-solid" href={`/${lang}/supply#enquiry`}>
+            {ui.requestQuote[lang]}
           </Link>
         </div>
       </header>
@@ -160,12 +159,12 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
             <tbody>
               {p.packs.map((k, i) => (
                 <tr key={i}>
-                  <td className="size">{k.size}</td>
+                  <td className="size">{k.size[lang]}</td>
                   <td>
                     {k.kind[lang]}
                     {k.note && <span className="note"> ({k.note[lang]})</span>}
                   </td>
-                  <td>{k.brand}</td>
+                  <td>{k.brand ?? t.noBrand}</td>
                 </tr>
               ))}
             </tbody>
@@ -206,7 +205,7 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
 }
 
 function brandNames(p: Product) {
-  return [...new Set(p.packs.flatMap((k) => k.brand.split(",").map((b) => b.trim())))];
+  return [...new Set(p.packs.flatMap((k) => (k.brand ?? "").split(",").map((b) => b.trim()).filter(Boolean)))];
 }
 
 function StoryBlock({ lang, p, s }: { lang: Locale; p: Product; s: StoryCopy }) {
@@ -225,8 +224,8 @@ function StoryBlock({ lang, p, s }: { lang: Locale; p: Product; s: StoryCopy }) 
               {s.packList?.beat === i && packs.length > 0 && (
                 <ul>
                   {packs.map((k) => (
-                    <li key={k.brand + k.size}>
-                      {k.size} {k.kind[lang]}
+                    <li key={`${k.brand}${k.size.en}`}>
+                      {k.size[lang]} {k.kind[lang]}
                       {s.packList?.brand ? "" : `, ${k.brand}`}
                       {k.note ? ` (${k.note[lang]})` : ""}
                     </li>
@@ -240,11 +239,8 @@ function StoryBlock({ lang, p, s }: { lang: Locale; p: Product; s: StoryCopy }) 
               )}
               {i === last && (
                 <div className="actions">
-                  <Link className="btn btn-solid" href={`/${lang}/dealers/rates`}>
-                    {ui.seeRates[lang]}
-                  </Link>
-                  <Link className="btn btn-line" href={`/${lang}/dealers#bulk`}>
-                    {ui.bulkPrice[lang]}
+                  <Link className="btn btn-solid" href={`/${lang}/supply#enquiry`}>
+                    {ui.requestQuote[lang]}
                   </Link>
                 </div>
               )}
