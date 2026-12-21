@@ -7,12 +7,12 @@ import { hasLocale } from "@/content/i18n";
 const copy = {
   en: {
     title: "Products",
-    body: "Four oils and vanaspati from one plant in Bhiwani. Cottonseed oil has a 3D story; the others follow once it is approved.",
+    body: "Four oils and vanaspati from one plant in Bhiwani. Each one has its own 3D story.",
     description: "Refined cottonseed, soyabean and palmolein oils, mustard oil and vanaspati from National Agro Foods, Bhiwani.",
   },
   hi: {
     title: "उत्पाद",
-    body: "भिवानी के एक प्लांट से चार तेल और वनस्पति। बिनौला तेल की 3D कहानी तैयार है; बाकी उसकी मंज़ूरी के बाद।",
+    body: "भिवानी के एक प्लांट से चार तेल और वनस्पति। हर एक की अपनी 3D कहानी है।",
     description: "नेशनल एग्रो फ़ूड्स, भिवानी के रिफाइंड बिनौला, सोयाबीन और पामोलीन तेल, सरसों का तेल और वनस्पति।",
   },
 };

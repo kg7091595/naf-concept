@@ -68,7 +68,7 @@ export function HeroStage({ alt, caption, hint }: Props) {
       </picture>
       {show && (
         <div className="hero-canvas">
-          <HeroScene model="/models/cottonseed.glb" active={inView} onReady={() => setReady(true)} onGrab={setGrab} />
+          <HeroScene model="/models/soyabean.glb" active={inView} onReady={() => setReady(true)} onGrab={setGrab} />
         </div>
       )}
       <p className="hero-hint" aria-hidden={!ready}>

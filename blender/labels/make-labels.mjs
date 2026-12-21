@@ -256,10 +256,6 @@ async function tinWrap(name, brandKey, size, panelH, product) {
     await sidePanel(layers, svg, b, P * 3, P, panelH, product);
   });
 }
-const jerry = (name, brandKey, size, product) =>
-  compose(name, 640, 564, BRANDS[brandKey].paper, (svg, layers) => frontPanel(layers, svg, BRANDS[brandKey], 0, 640, 564, size, product));
-const pouch = (name, brandKey, size, product) =>
-  compose(name, 704, 1036, BRANDS[brandKey].paper, (svg, layers) => frontPanel(layers, svg, BRANDS[brandKey], 0, 704, 1036, size, product));
 
 // Panel heights follow each tin's printed side height (see blender/README.md): 15 kg 656, 15 L 582.
 // Sizes are printed only where a source gives them (see src/content/products.ts).
@@ -268,8 +264,6 @@ const LABELS = {
     await tinWrap("vivalite-gem_tin-15kg", "vivalite", "15 kg", 656, P);
     await tinWrap("wealthy_tin-15kg", "wealthy", "15 kg", 656, P);
     await tinWrap("vivalite-gem_tin-15l", "vivalite", "15 L", 582, P);
-    await jerry("vivalite-gem_jerrycan-5l", "vivalite", "5 L", P); // front decal, 170 x 150 mm
-    await pouch("vivalite-gem_pouch-1l", "vivalite", "1 L", P); // front and back, 180 x 265 mm
   },
   // Uphaar 15 kg and 15 L tins: the 2022 soyabean page.
   soyabean: async (P) => {
@@ -279,12 +273,10 @@ const LABELS = {
   // No brand or pack found: a neutral placeholder label.
   mustard: (P) => tinWrap("tbc-mustard_tin", "tbc", "Pack to be confirmed", 656, P),
   palmolein: (P) => tinWrap("tbc-palmolein_tin", "tbc", "Pack to be confirmed", 656, P),
-  // Rass and Uphaar, pouches to 15 kg tins: the client's notes, not yet confirmed.
+  // Rass and Uphaar 15 kg tins: the client's notes, not yet confirmed.
   vanaspati: async (P) => {
     await tinWrap("rass-vanaspati_tin-15kg", "rass", "15 kg", 656, P);
     await tinWrap("uphaar-vanaspati_tin-15kg", "uphaar", "15 kg", 656, P);
-    await jerry("rass-vanaspati_polycan", "rass", "Size to be confirmed", P);
-    await pouch("rass-vanaspati_pouch", "rass", "Size to be confirmed", P);
   },
 };
 

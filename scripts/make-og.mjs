@@ -136,7 +136,7 @@ async function card({ name, lang, bg, ink, kicker, title, sub, art }) {
   console.log("og", `${name}-${lang}.png`);
 }
 
-/** The hero's own still (the three packs, transparent), trimmed to the packs, right side. */
+/** The hero's own still (the tanker and two tins, transparent), trimmed, right side. */
 const heroArt = async () => {
   const img = await sharp(join(root, "public/images/hero-packs-900.webp")).trim({ threshold: 4 }).resize({ width: 500, height: H - BAND - 70, fit: "inside" }).png().toBuffer();
   const m = await sharp(img).metadata();
@@ -167,12 +167,12 @@ const posterArt = (file) => async () => {
 // "Kohl & Saffron": night base, saffron and marigold accents (same tokens as globals.css)
 const site = { bg: "#071C1A", ink: "#EAF2EF" };
 const pages = [
-  { name: "home", en: ["From Village Chang to your kadhai.", "Edible oils and vanaspati, made and packed in Bhiwani, Haryana."], hi: ["गाँव चांग से आपकी कड़ाही तक।", "भिवानी, हरियाणा में बने और पैक किए गए खाद्य तेल और वनस्पति।"], art: heroArt },
+  { name: "home", en: ["From Village Chang to your factory.", "Edible oils and vanaspati for food manufacturers."], hi: ["गाँव चांग से आपकी फ़ैक्ट्री तक।", "खाद्य उत्पाद निर्माताओं के लिए खाद्य तेल और वनस्पति।"], art: heroArt },
   { name: "products", en: ["What we make", "Four oils and vanaspati, under four brands."], hi: ["हम क्या बनाते हैं", "चार तेल और वनस्पति, चार ब्रांड के नाम से।"], art: wordArt("तेल", "#F59A2F") },
-  { name: "dealers", en: ["Today's rates for dealers", "Check the rate, then order from your phone."], hi: ["डीलरों के लिए आज के भाव", "भाव देखें, फिर फ़ोन से ऑर्डर करें।"], bg: "#F59A2F", ink: "#071C1A" },
+  { name: "supply", en: ["Bulk supply", "Edible oils and vanaspati for food manufacturers."], hi: ["थोक सप्लाई", "खाद्य उत्पाद निर्माताओं के लिए खाद्य तेल और वनस्पति।"], bg: "#F59A2F", ink: "#071C1A" },
+  { name: "passport", en: ["Tanker Passport", "Know the oil before the tanker arrives. A concept with sample data."], hi: ["टैंकर पासपोर्ट", "टैंकर पहुँचने से पहले तेल को जानें। नमूना डेटा वाला कॉन्सेप्ट।"], art: heroArt },
   { name: "about", en: ["About National Agro Foods", "Village Chang, Bhiwani, Haryana."], hi: ["नेशनल एग्रो फ़ूड्स के बारे में", "गाँव चांग, भिवानी, हरियाणा।"], art: wordArt("चांग", "#F7C948") },
   { name: "quality", en: ["Quality", "What is on our packs, and the documents behind it."], hi: ["गुणवत्ता", "पैक पर क्या लिखा है, और उसके दस्तावेज़।"] },
-  { name: "kitchen", en: ["Kitchen", "Which oil to reach for."], hi: ["रसोई", "किस काम के लिए कौन सा तेल।"], art: wordArt("कड़ाही", "#F59A2F") },
   { name: "contact", en: ["Contact", "Village Chang, Bhiwani, Haryana."], hi: ["संपर्क", "गाँव चांग, भिवानी, हरियाणा।"] },
 ];
 
@@ -181,7 +181,7 @@ for (const p of pages) {
     const [title, sub] = p[lang];
     const bg = p.bg ?? site.bg;
     const ink = p.ink ?? site.ink;
-    const art = p.name === "dealers" ? wordArt("भाव", "#071C1A") : p.art;
+    const art = p.name === "supply" ? wordArt("टैंकर", "#071C1A") : p.art;
     await card({ name: p.name, lang, bg, ink, kicker: lang === "hi" ? "नेशनल एग्रो फ़ूड्स" : "National Agro Foods", title, sub, art });
   }
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Placeholder } from "@/components/Placeholder";
 import { share } from "@/lib/share";
@@ -23,6 +24,8 @@ const copy = {
     certs: "Certificates",
     certsNote: "Older packs and websites say the company is ISO 22000:2018 certified and HACCP approved. We will show each certificate here, with the certifying body and expiry date, once it is supplied.",
     lab: "Lab reports",
+    labBody: "Our proposal is to show each bulk tanker's results on its own page.",
+    labLink: "See the Tanker Passport",
     process: "How the oil is made",
   },
   hi: {
@@ -37,6 +40,8 @@ const copy = {
     certs: "प्रमाणपत्र",
     certsNote: "पुराने पैक और वेबसाइटों पर लिखा है कि कंपनी ISO 22000:2018 प्रमाणित और HACCP स्वीकृत है। हर प्रमाणपत्र, जारी करने वाली संस्था और समाप्ति तिथि के साथ, मिलने पर यहाँ दिखाएँगे।",
     lab: "लैब रिपोर्ट",
+    labBody: "हमारा प्रस्ताव है कि हर थोक टैंकर के नतीजे उसके अपने पेज पर दिखें।",
+    labLink: "टैंकर पासपोर्ट देखें",
     process: "तेल कैसे बनता है",
   },
 };
@@ -87,6 +92,9 @@ export default async function QualityPage({ params }: PageProps<"/[lang]/quality
           <Placeholder k="haccp" lang={lang} />
         </p>
         <h2>{t.lab}</h2>
+        <p>
+          {t.labBody} <Link href={`/${lang}/passport`}>{t.labLink}</Link>
+        </p>
         <p>
           <Placeholder k="labReports" lang={lang} />
         </p>

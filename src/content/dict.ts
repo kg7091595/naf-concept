@@ -13,13 +13,12 @@ export const ui = {
   home: { en: "National Agro Foods, home", hi: "नेशनल एग्रो फ़ूड्स, होम" },
   nav: {
     products: { en: "Products", hi: "उत्पाद" },
-    dealers: { en: "Dealers and bulk", hi: "डीलर और थोक" },
-    kitchen: { en: "Kitchen", hi: "रसोई" },
+    supply: { en: "Bulk supply", hi: "थोक सप्लाई" },
+    passport: { en: "Tanker Passport", hi: "टैंकर पासपोर्ट" },
     quality: { en: "Quality", hi: "गुणवत्ता" },
     about: { en: "About", hi: "हमारे बारे में" },
     contact: { en: "Contact", hi: "संपर्क" },
   },
-  rates: { en: "Today's rates", hi: "आज के भाव" },
   toBeSupplied: { en: "To be supplied", hi: "जानकारी बाकी" },
   toConfirm: { en: "to confirm", hi: "पुष्टि बाकी" },
   hindiReview: {
@@ -30,16 +29,13 @@ export const ui = {
     en: "Demo form. Nothing you type is sent or saved.",
     hi: "डेमो फ़ॉर्म। आप जो लिखेंगे वह न भेजा जाएगा, न सहेजा जाएगा।",
   },
-  seeRates: { en: "See today's rates", hi: "आज के भाव देखें" },
-  bulkPrice: { en: "Ask for a bulk price", hi: "थोक भाव पूछें" },
-  becomeDealer: { en: "Become a dealer", hi: "डीलर बनें" },
-  dealerLogin: { en: "Dealer login", hi: "डीलर लॉगिन" },
+  requestQuote: { en: "Request a quote", hi: "कोटेशन माँगें" },
 } satisfies Record<string, L | Record<string, L>>;
 
 export const nav = [
   { href: "/products", label: ui.nav.products },
-  { href: "/dealers", label: ui.nav.dealers },
-  { href: "/kitchen", label: ui.nav.kitchen },
+  { href: "/supply", label: ui.nav.supply },
+  { href: "/passport", label: ui.nav.passport },
   { href: "/quality", label: ui.nav.quality },
   { href: "/about", label: ui.nav.about },
   { href: "/contact", label: ui.nav.contact },

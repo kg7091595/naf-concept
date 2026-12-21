@@ -43,8 +43,6 @@ TIN15KG_H = 0.325        # 15 kg tin height (IS 10325 table, about 325 mm)
 TIN15L_H = 0.292         # 15 L tin height (same table, about 292 mm)
 RIM = 0.012              # seamed rim band at top and bottom
 CORNER_R = 0.010
-JERRY = (0.240, 0.140, 0.300)   # 5 L HDPE jerry can, W x D x H (supplier listings)
-POUCH = (0.180, 0.265, 0.050)   # 1 L pillow pouch, W x H flat, filled thickness
 
 # ---------------------------------------------------------------- colours
 def srgb(h):
@@ -256,8 +254,6 @@ def materials():
     M["floor"] = material("Floor", STAGE, roughness=0.9)
     M["label_tin15kg"] = material("Label_Tin15kg", "#FFFFFF", metallic=0.25, roughness=0.32, image="vivalite-gem_tin-15kg.png")
     M["label_tin15l"] = material("Label_Tin15L", "#FFFFFF", metallic=0.25, roughness=0.32, image="vivalite-gem_tin-15l.png")
-    M["label_jerry"] = material("Label_Jerry5L", "#FFFFFF", roughness=0.4, image="vivalite-gem_jerrycan-5l.png")
-    M["label_pouch"] = material("Label_Pouch1L", "#FFFFFF", roughness=0.16, coat=0.4, image="vivalite-gem_pouch-1l.png")
     return M
 
 
@@ -315,116 +311,6 @@ def make_tin(name, h, label_mat, M):
     smooth(wire)
     parts += lugs + [wire]
     return join(parts, name)
-
-
-def make_jerrycan(M):
-    W, D, H = JERRY
-    bm = bmesh.new()
-    bmesh.ops.create_cube(bm, size=1.0)
-    bmesh.ops.scale(bm, vec=(W, D, H), verts=bm.verts)
-    bmesh.ops.translate(bm, vec=(0, 0, H / 2), verts=bm.verts)
-    body = mesh_obj("Jerry_body", bm)
-    bev = body.modifiers.new("bevel", "BEVEL")
-    bev.width = 0.024
-    bev.segments = 6
-    bev.limit_method = "NONE"
-    apply_modifiers(body)
-
-    def cutter(name, size, loc, bevel):
-        bm2 = bmesh.new()
-        bmesh.ops.create_cube(bm2, size=1.0)
-        bmesh.ops.scale(bm2, vec=size, verts=bm2.verts)
-        bmesh.ops.translate(bm2, vec=loc, verts=bm2.verts)
-        c = mesh_obj(name, bm2)
-        b = c.modifiers.new("bevel", "BEVEL")
-        b.width = bevel
-        b.segments = 6
-        b.limit_method = "NONE"
-        apply_modifiers(c)
-        c.hide_render = True
-        return c
-
-    hole = cutter("cut_hole", (0.085, D * 3, 0.052), (-0.050, 0, 0.247), 0.02)
-    shoulder = cutter("cut_shoulder", (0.18, D * 3, 0.16), (0.03 + 0.09, 0, 0.258 + 0.08), 0.018)
-    for c in (hole, shoulder):
-        m = body.modifiers.new("bool_" + c.name, "BOOLEAN")
-        m.operation = "DIFFERENCE"
-        m.object = c
-        if hasattr(m, "solver"):
-            m.solver = "EXACT"
-    apply_modifiers(body)
-    for c in (hole, shoulder):
-        bpy.data.objects.remove(c)
-    add_mat(body, M["hdpe"])
-    smooth(body, math.radians(30))
-
-    neck = cylinder("Jerry_neck", 0.019, 0.022, z0=0.252, x=0.075)
-    add_mat(neck, M["hdpe"])
-    cap = cylinder("Jerry_cap", 0.023, 0.024, z0=0.270, x=0.075, seg=40)
-    add_mat(cap, M["jcap"])
-    for o in (neck, cap):
-        smooth(o, math.radians(40))
-
-    # front label decal, 170 x 150 mm, a hair proud of the front face
-    bm3 = bmesh.new()
-    uv = bm3.loops.layers.uv.new("UVMap")
-    lw, lh, lz = 0.17, 0.15, 0.12
-    y = -D / 2 - 0.0006
-    vs = [bm3.verts.new(c) for c in ((-lw / 2, y, lz - lh / 2), (lw / 2, y, lz - lh / 2), (lw / 2, y, lz + lh / 2), (-lw / 2, y, lz + lh / 2))]
-    f = bm3.faces.new(vs)
-    for loop, co in zip(f.loops, ((0, 0), (1, 0), (1, 1), (0, 1))):
-        loop[uv].uv = co
-    bm3.normal_update()
-    label = mesh_obj("Jerry_label", bm3)
-    add_mat(label, M["label_jerry"])
-    return join([body, neck, cap, label], "Jerry5L")
-
-
-def make_pouch(M):
-    W, H, T = POUCH
-    nx, ny = 28, 40
-    seal = 0.012
-    bm = bmesh.new()
-    uv = bm.loops.layers.uv.new("UVMap")
-
-    def thick(x, z):
-        u = 2 * x / W
-        zi = (z - seal) / (H - 2 * seal)
-        if zi <= 0 or zi >= 1:
-            return 0.0
-        prof_z = math.sin(math.pi * zi) ** 0.45
-        prof_x = max(0.0, 1 - u * u) ** 0.55
-        return T / 2 * prof_x * prof_z
-
-    grids = {}
-    for side in (-1, 1):
-        g = []
-        for j in range(ny + 1):
-            z = H * j / ny
-            row = []
-            for i in range(nx + 1):
-                x = -W / 2 + W * i / nx
-                row.append(bm.verts.new((x, side * thick(x, z), z)))
-            g.append(row)
-        grids[side] = g
-    for side in (-1, 1):
-        g = grids[side]
-        for j in range(ny):
-            for i in range(nx):
-                quad = (g[j][i], g[j][i + 1], g[j + 1][i + 1], g[j + 1][i])
-                if side == 1:
-                    quad = tuple(reversed(quad))
-                f = bm.faces.new(quad)
-                for loop in f.loops:
-                    co = loop.vert.co
-                    u = co.x / W + 0.5
-                    loop[uv].uv = (u if side == -1 else 1 - u, co.z / H)
-    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
-    bm.normal_update()
-    obj = mesh_obj("Pouch1L", bm)
-    add_mat(obj, M["label_pouch"])
-    smooth(obj)
-    return obj
 
 
 def noise_displace(obj, strength, size, seed=0):
@@ -609,14 +495,12 @@ BEATS = [
         "camera": {"p": [0.0, 0.36, 1.30], "t": [0, 0.14, 0], "fov": 32, "fit": 0.95},
         "objects": {"Tin15kg": {"p": [0, 0, 0], "ry": 0.15, "s": 1}, "Bolls": {"s": 1}, "Seeds": {"s": 1}},
     },
-    {   # 4: the four packs in a row, smallest to largest
+    {   # 4: the two bulk tins side by side
         "id": "packs",
-        "camera": {"p": [-0.03, 0.24, 1.55], "t": [-0.03, 0.15, 0], "fov": 30, "fit": 1.4},
+        "camera": {"p": [0.0, 0.30, 1.30], "t": [0, 0.15, 0], "fov": 30, "fit": 0.95},
         "objects": {
-            "Pouch1L": {"p": [-0.33, 0, 0.26], "ry": 0.30, "s": 1},
-            "Jerry5L": {"p": [-0.12, 0, 0.10], "ry": 0.20, "s": 1},
-            "Tin15L": {"p": [0.13, 0, -0.04], "ry": 0.12, "s": 1},
-            "Tin15kg": {"p": [0.39, 0, -0.18], "ry": 0.05, "s": 1},
+            "Tin15L": {"p": [-0.15, 0, 0.09], "ry": 0.30, "s": 1},
+            "Tin15kg": {"p": [0.15, 0, -0.06], "ry": -0.12, "s": 1},
         },
     },
     {   # 5: the kadhai, with the tin behind it
@@ -625,7 +509,7 @@ BEATS = [
         "objects": {"Kadhai": {"p": [0, 0, 0.08], "ry": 0.3, "s": 1}, "Tin15kg": {"p": [0.13, 0, -0.34], "ry": -0.25, "s": 1}},
     },
 ]
-OBJECTS = ["Tin15kg", "Tin15L", "Jerry5L", "Pouch1L", "Kadhai", "Bolls", "Seeds"]
+OBJECTS = ["Tin15kg", "Tin15L", "Kadhai", "Bolls", "Seeds"]
 
 
 def full_states():
@@ -648,12 +532,12 @@ def write_story():
         "product": "cottonseed-oil",
         "stage": STAGE,
         "exposure": 1,
-        "model": "/models/cottonseed.glb",
+        "model": "/models/cottonseed.glb?v=2",  # browsers keep models for a year: bump v when the file changes
         "labels": {
             "Label_Tin15kg": {"vivalite": "/models/labels/vivalite-gem_tin-15kg.webp", "wealthy": "/models/labels/wealthy_tin-15kg.webp"},
         },
         # same shape as blender/build_story.py writes for the other products
-        "packs": ["Tin15kg", "Tin15L", "Jerry5L", "Pouch1L", "Kadhai"],
+        "packs": ["Tin15kg", "Tin15L", "Kadhai"],
         "clusters": {"Bolls": {"node": "Boll", "spots": boll_spots(), "scale": 1.6, "tilt": 0.25}},
         "swirls": {"Seeds": {"node": "Seed", "spots": seed_ring(), "scale": 1.8}},
         "beats": full_states(),
@@ -774,8 +658,6 @@ def build():
     objs = {
         "Tin15kg": make_tin("Tin15kg", TIN15KG_H, M["label_tin15kg"], M),
         "Tin15L": make_tin("Tin15L", TIN15L_H, M["label_tin15l"], M),
-        "Jerry5L": make_jerrycan(M),
-        "Pouch1L": make_pouch(M),
         "Kadhai": make_kadhai(M),
     }
     boll = make_boll(M)
@@ -831,8 +713,6 @@ def main():
         stage(sc, "#3A3A38")
         sheet = [("tin15kg", ["Tin15kg"], [0.25, 0.30, 0.75], [0, 0.16, 0]),
                  ("tin15l", ["Tin15L"], [0.25, 0.28, 0.72], [0, 0.145, 0]),
-                 ("jerry5l", ["Jerry5L"], [0.25, 0.25, 0.75], [0, 0.15, 0]),
-                 ("pouch1l", ["Pouch1L"], [0.15, 0.22, 0.65], [0, 0.13, 0]),
                  ("kadhai", ["Kadhai"], [0.0, 0.40, 0.45], [0, 0.04, 0]),
                  ("boll", [], [0.05, 0.12, 0.22], [0, 0.03, 0])]
         for key, show, cp, ct in sheet:
@@ -864,24 +744,6 @@ def main():
         for o in sc.objects:
             if o.type == "LIGHT" or o.name == "Floor":
                 bpy.data.objects.remove(o)
-
-    if ALL or "--hero" in ARGS:
-        # home hero: the 5 L jerry can with two bolls, transparent, to sit on the mustard field
-        stage(sc, FIELD, floor=False)
-        for n, o in objs.items():
-            o.hide_render = n != "Jerry5L"
-        j = objs["Jerry5L"]
-        j.location = (0, 0, 0)
-        j.rotation_euler = (0, 0, 0.45)
-        j.scale = (1, 1, 1)
-        for i, o in enumerate(bolls):
-            o.hide_render = i > 1
-        bolls[0].location = g2b([-0.17, 0, 0.12])
-        bolls[1].location = g2b([0.15, 0, 0.16])
-        for o in seeds:
-            o.hide_render = True
-        camera_for(sc, {"p": [0.10, 0.30, 0.95], "t": [0, 0.15, 0], "fov": 30}, 0.75)
-        render(sc, os.path.join(RENDERS, "hero-jerrycan.png"), 900, 1200, transparent=True)
 
     bpy.ops.file.make_paths_relative()
     bpy.ops.wm.save_as_mainfile(filepath=BLEND, compress=True)

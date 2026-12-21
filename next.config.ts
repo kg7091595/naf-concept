@@ -16,9 +16,9 @@ const OLD_URLS: Array<[string, string]> = [
   ["/vanaspati", "/en/products/vanaspati"],
   ["/mustrad-oil", "/en/products/mustard-oil"],
   ["/mustard-oil", "/en/products/mustard-oil"],
-  ["/cooking-tips-tricks", "/en/kitchen"],
-  ["/health-tips", "/en/kitchen"],
-  ["/recipe", "/en/kitchen"],
+  ["/cooking-tips-tricks", "/en/products"],
+  ["/health-tips", "/en/products"],
+  ["/recipe", "/en/products"],
   ["/contact", "/en/contact"],
   ["/contact-us", "/en/contact"],
   ["/feed", "/en"],
@@ -35,7 +35,12 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
 
   async redirects() {
-    return OLD_URLS.map(([source, destination]) => ({ source, destination, permanent: true }));
+    return [
+      ...OLD_URLS.map(([source, destination]) => ({ source, destination, permanent: true })),
+      // Pages of the first version of this concept, in case an old link is still around.
+      { source: "/:lang(en|hi)/dealers/:path*", destination: "/:lang/supply", permanent: false },
+      { source: "/:lang(en|hi)/kitchen", destination: "/:lang/products", permanent: false },
+    ];
   },
 
   async headers() {
